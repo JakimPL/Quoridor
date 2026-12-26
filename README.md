@@ -11,21 +11,36 @@ The exact rules are in [docs/rules.md](docs/rules.md).
 * Python 3.12 or newer
 * [uv](https://docs.astral.sh/uv/)
 * [Rust](https://rustup.rs/) 1.90 or newer, to build the game engine
+* [Node.js](https://nodejs.org/) 22 or newer and [pnpm](https://pnpm.io/), to build the page
 * [just](https://just.systems/), to run the development commands
 
 ## Installation
 
 ```bash
 uv sync
+pnpm --dir web install
+pnpm --dir web build
 ```
 
-This also builds the game engine.
+The first command also builds the game engine. The last one builds the page.
 
-## Usage
+## Playing
 
 ```bash
-uv run quoridor --help
+uv run quoridor play
 ```
+
+Open <http://127.0.0.1:8765> in a browser. You can play against the computer, play with another
+person on the same screen, or move both sides freely while the engine shows the best moves.
+
+* **Move your pawn** by clicking one of the marked squares.
+* **Place a wall** by clicking between the squares. On a touch screen, tap once to mark the wall
+  and press **Place** to confirm.
+* **Type a move** in the field below the game history, such as `e5` for the pawn or `c4h` for a wall.
+* **Ask for a hint** with the light bulb. Each press tells a little more.
+* **Try another move** by stepping back and playing it. The first line of play stays in the history.
+
+The game is saved in the browser and is still there after a reload.
 
 ## Development
 
@@ -40,6 +55,18 @@ Format the code, then run the checks and the tests:
 ```bash
 just format
 just check
+```
+
+Work on the page with live reloading while `uv run quoridor play` is running:
+
+```bash
+just develop-page
+```
+
+Check the page and test it in Chrome:
+
+```bash
+just check-page
 ```
 
 Run `just` to see every available command.
