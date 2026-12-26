@@ -7,6 +7,7 @@ from quoridor.game import Action, Game
 
 ANALYSIS_BREADTH: Final = 0.25
 PLAY_BREADTH: Final = 0.0
+SUPPORTED_PLAYERS: Final = 2
 
 
 class Search:

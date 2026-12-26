@@ -166,6 +166,12 @@ impl Game {
         Self { game: self.game.clone() }
     }
 
+    fn shortest_path(&self, player: usize) -> PyResult<Vec<usize>> {
+        self.check_player(player)?;
+        let path = self.position().shortest_path(self.geometry(), player).unwrap_or_default();
+        Ok(path.into_iter().map(usize::from).collect())
+    }
+
     fn distances(&self, player: usize) -> PyResult<Vec<Option<u8>>> {
         self.check_player(player)?;
         let distances = self.position().walls().barriers().distances(self.geometry().seats[player].goal);

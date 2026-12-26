@@ -1,5 +1,5 @@
 use super::{Barriers, Direction, Grooves, WallSlot};
-use crate::bits::{SquareSet, lowest_member, singleton};
+use crate::bits::{SquareSet, lowest_member, members, singleton};
 use crate::rules::MAXIMUM_SQUARES;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -18,6 +18,18 @@ impl Route {
 struct Flood {
     layers: [SquareSet; MAXIMUM_SQUARES],
     length: usize,
+}
+
+impl Flood {
+    fn arrival(&self, goal: SquareSet) -> SquareSet {
+        lowest_member(self.layers[self.length] & goal)
+    }
+}
+
+struct Step {
+    from: SquareSet,
+    to: SquareSet,
+    direction: Direction,
 }
 
 impl Barriers {
@@ -42,23 +54,36 @@ impl Barriers {
         Some(flood)
     }
 
+    pub fn shortest_path(&self, start: u8, goal: SquareSet) -> Option<Vec<u8>> {
+        let flood = self.flood(start, goal)?;
+        let mut path: Vec<u8> = members(flood.arrival(goal)).collect();
+        path.extend(self.steps_back(&flood, goal).flat_map(|step| members(step.to)));
+        path.reverse();
+        Some(path)
+    }
+
     fn trace_back(&self, flood: &Flood, goal: SquareSet) -> Route {
         let mut crossed = Grooves::default();
-        let mut square = lowest_member(flood.layers[flood.length] & goal);
-        for &layer in flood.layers[..flood.length].iter().rev() {
-            square = self.step_back(square, layer, &mut crossed);
+        for step in self.steps_back(flood, goal) {
+            crossed.add(step.direction.crossed_orientation(), step.from.min(step.to));
         }
         Route { crossed, length: flood.length as u8 }
     }
 
-    fn step_back(&self, square: SquareSet, layer: SquareSet, crossed: &mut Grooves) -> SquareSet {
-        for direction in Direction::ALL {
-            let previous = self.advance(square, direction) & layer;
-            if previous != 0 {
-                crossed.add(direction.crossed_orientation(), square.min(previous));
-                return previous;
-            }
-        }
-        unreachable!("every layer of a flood borders the layer before it")
+    fn steps_back(&self, flood: &Flood, goal: SquareSet) -> impl Iterator<Item = Step> {
+        let mut square = flood.arrival(goal);
+        flood.layers[..flood.length].iter().rev().map(move |&layer| {
+            let step = self.step_into(layer, square);
+            square = step.to;
+            step
+        })
+    }
+
+    fn step_into(&self, layer: SquareSet, from: SquareSet) -> Step {
+        Direction::ALL
+            .into_iter()
+            .map(|direction| Step { from, to: self.advance(from, direction) & layer, direction })
+            .find(|step| step.to != 0)
+            .expect("every layer of a flood borders the layer before it")
     }
 }

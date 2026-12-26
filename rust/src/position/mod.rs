@@ -60,6 +60,10 @@ impl Position {
         self.walls.barriers().shortest_route(self.pawns[player], geometry.seats[player].goal)
     }
 
+    pub fn shortest_path(&self, geometry: &Geometry, player: usize) -> Option<Vec<u8>> {
+        self.walls.barriers().shortest_path(self.pawns[player], geometry.seats[player].goal)
+    }
+
     pub fn legal_actions(&self, geometry: &Geometry) -> Vec<Action> {
         let mut actions: Vec<Action> = members(self.pawn_targets(geometry)).map(Action::Pawn).collect();
         self.for_each_legal_wall(geometry, |slot| actions.push(Action::Wall(slot)));

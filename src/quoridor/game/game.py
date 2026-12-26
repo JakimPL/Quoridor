@@ -122,12 +122,16 @@ class Game:
         """Take back the last move and tell whether there was one."""
         return self._engine.undo()
 
+    def route_to_goal(self, player: int) -> tuple[Square, ...]:
+        """List the squares of one shortest route, from the pawn to the goal line.
+
+        Walls shape the route and pawns are ignored.
+        """
+        return self._squares(self._engine.shortest_path(player))
+
     def distance_to_goal(self, player: int) -> int:
-        """Count the steps on the player's shortest route, with walls but not pawns in the way."""
-        distance = self._engine.distances(player)[self._engine.pawns[player]]
-        if distance is None:
-            raise AssertionError("the route rule guarantees every player a route")
-        return distance
+        """Count the steps on the player's shortest route."""
+        return len(self.route_to_goal(player)) - 1
 
     def start_engine_search(self, breadth: float) -> _engine.Search:
         """Start a search from the current position. Later moves leave the search unchanged."""

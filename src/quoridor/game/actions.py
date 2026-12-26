@@ -51,6 +51,9 @@ class ActionCodec:
     def action_count(self) -> int:
         return len(self._actions)
 
+    def wall_placements(self) -> list[WallPlacement]:
+        return [action for action in self._actions if isinstance(action, WallPlacement)]
+
     def square_at(self, index: int) -> Square:
         row, column = divmod(index, self._width)
         return Square(column, row)
