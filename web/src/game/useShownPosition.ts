@@ -50,18 +50,14 @@ export function useShownPosition(
   };
 }
 
-export function usePositionAfter(
-  readPosition: PositionReader,
-  shown: ShownPosition | null,
-  notation: string | null,
-): Position | null {
+export function usePositionAfter(shown: ShownPosition | null, notation: string | null): Position | null {
   const question =
     shown === null || notation === null
       ? null
       : {
           key: `${shown.key}+${notation}`,
           ask: (signal: AbortSignal) =>
-            readPosition({ ...shown.record, moves: [...shown.record.moves, notation] }, signal),
+            fetchPosition({ ...shown.record, moves: [...shown.record.moves, notation] }, signal),
         };
   const answer = useServerAnswer(question);
   return answer.status === "answered" ? answer.value : null;

@@ -5,8 +5,7 @@ import { messages } from "@/messages";
 export function describeMoment({ shown, hints, isComputerThinking }: GameTable): string {
   if (shown === null) return "";
   const { outcome, sideToMove } = shown.position;
-  if (outcome.kind === "won") return messages.playerWins(outcome.winner);
-  if (outcome.kind === "drawn") return messages.draw[outcome.reason];
+  if (outcome.kind !== "ongoing") return messages.result(outcome, null);
   if (hints.hint !== null && hints.stage !== null) {
     const kind = hintKind(hints.hint);
     return hints.stage === "move" ? messages.hintMove[kind](hints.hint.move) : messages.hintKind[kind];

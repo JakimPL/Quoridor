@@ -5,6 +5,10 @@
   font-weight: 700;
 }
 
+.engine-header[data-is-on="false"] .icon-button {
+  visibility: hidden;
+}
+
 .engine-header .switch-row {
   margin-left: auto;
 }
@@ -71,7 +75,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font: 700 17px var(--font-notation);
+  font: 700 calc(var(--notation-size) + 4px) var(--font-notation);
 }
 
 .engine-chance {
@@ -104,7 +108,7 @@
   border-radius: 3px;
   background: none;
   color: var(--ink-2);
-  font: 400 12px var(--font-notation);
+  font: 400 calc(var(--notation-size) - 1px) var(--font-notation);
 }
 
 .engine-step:hover,

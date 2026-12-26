@@ -71,7 +71,7 @@
 
 .history-row[data-line="side"] .move-button:not([aria-current="step"]) {
   color: var(--ink-2);
-  font-size: 12px;
+  font-size: calc(var(--notation-size) - 1px);
   font-style: italic;
   font-weight: 400;
 }

@@ -1,6 +1,8 @@
 .strip {
+  position: relative;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 4px;
   min-width: 0;
   padding-left: var(--rank-names);
@@ -21,6 +23,19 @@
 
 .strip-message .text-button:first-of-type {
   margin-left: auto;
+}
+
+.page[data-arrangement="stacked"] .strip[data-notice="pinned-wall"] .strip-message {
+  position: absolute;
+  inset: 0 0 0 var(--rank-names);
+}
+
+.page[data-arrangement="stacked"] .strip[data-notice="pinned-wall"] > .icon-button {
+  visibility: hidden;
+}
+
+.page[data-arrangement="stacked"] .strip-message .text-button {
+  height: min(38px, var(--strip));
 }
 
 .strip-text {

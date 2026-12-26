@@ -35,9 +35,15 @@
   color: var(--ink-2);
 }
 
-.icon-button:hover:not(:disabled) {
-  border-color: var(--edge-hi);
-  color: var(--light);
+@media (hover: hover) {
+  .icon-button:hover:not(:disabled) {
+    border-color: var(--edge-hi);
+    color: var(--light);
+  }
+
+  .text-button:hover:not(:disabled) {
+    border-color: var(--ink-2);
+  }
 }
 
 .icon-button:disabled {
@@ -65,10 +71,6 @@
   font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
-}
-
-.text-button:hover:not(:disabled) {
-  border-color: var(--ink-2);
 }
 
 .text-button.primary {

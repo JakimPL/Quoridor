@@ -1,4 +1,4 @@
-import type { DrawReason, Refusal, RefusedVerdict } from "@/game/position";
+import type { DecidedOutcome, DrawReason, Refusal, RefusedVerdict } from "@/game/position";
 import type { PerPlayer, Player } from "@/game/player";
 
 const PLAYER_NAMES: PerPlayer<string> = ["Blue", "Orange"];
@@ -7,6 +7,11 @@ const STRENGTH_NAMES: ReadonlyMap<string, string> = new Map([
   ["medium", "Medium"],
   ["strong", "Strong"],
 ]);
+
+const DRAWS: Readonly<Record<DrawReason, string>> = {
+  repetition: "Draw: the same position came up too often",
+  "move-limit": "Draw: out of moves",
+};
 
 export const messages = {
   brand: "Quoridor",
@@ -40,7 +45,7 @@ export const messages = {
     `Walls: ${walls.length === 0 ? "none" : walls.join(", ")}.`,
 
   you: "You",
-  computer: (strength: string): string => `Computer · ${messages.strengthName(strength)}`,
+  computer: "Computer",
   numberedPlayer: (player: Player): string => `Player ${player + 1}`,
   wallsLeft: (count: number): string => `${count} ${count === 1 ? "wall" : "walls"} left`,
   stepsToGoal: "Fewest steps to the goal",
@@ -50,8 +55,8 @@ export const messages = {
     (isToMove ? " Their turn." : ""),
   playerProspects: (steps: number, percent: number | null): string =>
     ` ${steps} steps to the goal.` + (percent === null ? "" : ` ${percent} percent chance to win.`),
-  gauge: (bluePercent: number): string =>
-    `Chance to win: Blue ${bluePercent} percent, Orange ${100 - bluePercent} percent`,
+  gauge: ([bluePercent, orangePercent]: PerPlayer<number>): string =>
+    `Chance to win: Blue ${bluePercent} percent, Orange ${orangePercent} percent`,
 
   turnOf: (player: Player): string => `${playerName(player)} to move`,
   computerThinks: (player: Player): string => `${playerName(player)} is thinking`,
@@ -85,13 +90,7 @@ export const messages = {
   gameCannotContinue: "This game can't go on. Start a new one.",
   connectionLost: "Connection lost. Trying again…",
 
-  youWin: "You win",
-  computerWins: "The computer wins",
-  playerWins: (player: Player): string => `${playerName(player)} wins`,
-  draw: {
-    repetition: "Draw: the same position came up too often",
-    "move-limit": "Draw: out of moves",
-  } satisfies Record<DrawReason, string>,
+  result: resultMessage,
   gameLength: (rounds: number): string => `${rounds} ${rounds === 1 ? "move" : "moves"}`,
 
   setup: {
@@ -158,6 +157,12 @@ export const messages = {
 
 function playerName(player: Player): string {
   return PLAYER_NAMES[player];
+}
+
+function resultMessage(outcome: DecidedOutcome, humanSide: Player | null): string {
+  if (outcome.kind === "drawn") return DRAWS[outcome.reason];
+  if (humanSide === null) return `${playerName(outcome.winner)} wins`;
+  return outcome.winner === humanSide ? "You win" : "The computer wins";
 }
 
 function refusalMessage(verdict: RefusedVerdict): string {

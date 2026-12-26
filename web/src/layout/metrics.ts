@@ -17,6 +17,7 @@ export interface Density {
   readonly gap: number;
   readonly historyRow: number;
   readonly engineLine: number;
+  readonly notationSize: number;
 }
 
 export interface PageMetrics {
@@ -71,10 +72,18 @@ const FEWEST_HISTORY_ROWS = 2;
 const TALLEST_STACKED_ENGINE_LINE = 44;
 const BOARD_SIDES = RANK_NAMES_WIDTH + GAUGE_SPACE;
 
-const WIDE: Density = { bar: 44, rail: 40, strip: 44, gap: 0, historyRow: 24, engineLine: 0 };
-const ROOMY_WIDE: Density = { ...WIDE, historyRow: 26 };
-const STACKED: Density = { bar: 44, rail: 38, strip: 44, gap: 6, historyRow: 26, engineLine: 30 };
-const TIGHT_STACKED: Density = { bar: 38, rail: 32, strip: 38, gap: 4, historyRow: 24, engineLine: 21 };
+const WIDE: Density = { bar: 44, rail: 40, strip: 44, gap: 0, historyRow: 24, engineLine: 0, notationSize: 13 };
+const ROOMY_WIDE: Density = { ...WIDE, historyRow: 26, notationSize: 14 };
+const STACKED: Density = { bar: 44, rail: 38, strip: 44, gap: 6, historyRow: 26, engineLine: 30, notationSize: 13 };
+const TIGHT_STACKED: Density = {
+  bar: 38,
+  rail: 32,
+  strip: 38,
+  gap: 4,
+  historyRow: 24,
+  engineLine: 21,
+  notationSize: 13,
+};
 
 export function measurePage(viewport: Viewport, configuration: GameConfiguration): PageMetrics {
   const space = chooseArrangement(viewport) === "wide" ? wideSpace(viewport) : stackedSpace(viewport);

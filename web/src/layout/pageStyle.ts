@@ -19,6 +19,7 @@ export function pageStyle(metrics: PageMetrics): CustomStyle {
     "--rail": inPixels(density.rail),
     "--strip": inPixels(density.strip),
     "--page-gap": inPixels(density.gap),
+    "--notation-size": inPixels(density.notationSize),
     "--history-row": inPixels(density.historyRow),
     "--history-head": inPixels(HISTORY_HEAD),
     "--rank-names": inPixels(RANK_NAMES_WIDTH),

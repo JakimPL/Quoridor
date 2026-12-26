@@ -22,7 +22,7 @@ interface ActionStripProps {
 
 export function ActionStrip({ notice, canShowHint, canTakeBack, actions }: ActionStripProps): ReactElement {
   return (
-    <div className="strip" data-region="strip">
+    <div className="strip" data-region="strip" data-notice={notice.kind}>
       <StripMessage notice={notice} actions={actions} />
       <IconButton icon="bulb" label={messages.hint} disabled={!canShowHint} onClick={actions.showHint} />
       <IconButton icon="undo" label={messages.takeBack} disabled={!canTakeBack} onClick={actions.takeBack} />

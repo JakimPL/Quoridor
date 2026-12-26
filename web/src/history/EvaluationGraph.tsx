@@ -15,7 +15,7 @@ import {
 } from "@/history/graph";
 import type { HistoryRow } from "@/history/rows";
 import { messages } from "@/messages";
-import { toPercent } from "@/shared/numbers";
+import { splitPercent } from "@/shared/numbers";
 
 interface EvaluationGraphProps {
   readonly rows: readonly HistoryRow[];
@@ -81,7 +81,7 @@ function BandTarget({ band, chance, width, onVisit }: BandTargetProps): ReactEle
         onVisit(band.node.id);
       }}
     >
-      <title>{messages.gauge(toPercent(chance))}</title>
+      <title>{messages.gauge(splitPercent(chance))}</title>
     </rect>
   );
 }

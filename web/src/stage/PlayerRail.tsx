@@ -6,20 +6,24 @@ import type { Player } from "@/game/player";
 import { Icon } from "@/icons/Icon";
 import { PlayerMark } from "@/icons/PlayerMark";
 import { messages } from "@/messages";
-import { toPercent } from "@/shared/numbers";
 
 const MOST_DRAWN_WALLS = 20;
 
 export interface Prospects {
   readonly steps: number;
   readonly foreseenSteps: number | null;
-  readonly chance: number | null;
+  readonly percent: number | null;
   readonly isGoalOnTop: boolean;
+}
+
+export interface RailRole {
+  readonly name: string;
+  readonly detail: string | null;
 }
 
 export interface RailState {
   readonly player: Player;
-  readonly role: string | null;
+  readonly role: RailRole | null;
   readonly wallsLeft: number;
   readonly wallsAtStart: number;
   readonly light: "off" | "on" | "thinking";
@@ -33,7 +37,7 @@ interface PlayerRailProps {
 
 export function PlayerRail({ side, state }: PlayerRailProps): ReactElement {
   const { player, role, wallsLeft, wallsAtStart, light, prospects } = state;
-  const chance = prospects?.chance ?? null;
+  const percent = prospects?.percent ?? null;
   return (
     <div
       className="rail"
@@ -47,14 +51,19 @@ export function PlayerRail({ side, state }: PlayerRailProps): ReactElement {
       <i className="rail-beam" />
       <span className="rail-role">
         <PlayerMark player={player} size={20} />
-        {role !== null && <span>{role}</span>}
+        {role !== null && (
+          <span className="rail-name">
+            {role.name}
+            {role.detail !== null && <small>{role.detail}</small>}
+          </span>
+        )}
       </span>
       <WallRack left={wallsLeft} atStart={wallsAtStart} />
       <span className="rail-steps">{prospects !== null && <Steps {...prospects} />}</span>
       <span className="rail-chance" title={messages.chanceToWin}>
-        {chance !== null && (
+        {percent !== null && (
           <>
-            {toPercent(chance)}
+            {percent}
             <small>%</small>
           </>
         )}
@@ -86,9 +95,11 @@ function Steps({ steps, foreseenSteps, isGoalOnTop }: Prospects): ReactElement {
 }
 
 function describeRail({ player, role, wallsLeft, light, prospects }: RailState): string {
-  const summary = messages.playerSummary(player, role, wallsLeft, light !== "off");
+  const summary = messages.playerSummary(player, role === null ? null : nameRole(role), wallsLeft, light !== "off");
   if (prospects === null) return summary;
-  return (
-    summary + messages.playerProspects(prospects.steps, prospects.chance === null ? null : toPercent(prospects.chance))
-  );
+  return summary + messages.playerProspects(prospects.steps, prospects.percent);
+}
+
+function nameRole({ name, detail }: RailRole): string {
+  return detail === null ? name : `${name} ${detail}`;
 }

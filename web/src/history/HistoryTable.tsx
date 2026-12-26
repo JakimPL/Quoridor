@@ -10,6 +10,7 @@ import { MoveButton } from "@/history/MoveButton";
 import { isSideRow, layRows, rowHolds, startsLine, type HistoryRow } from "@/history/rows";
 import { PlayerMark } from "@/icons/PlayerMark";
 import { HISTORY_HEAD } from "@/layout/metrics";
+import { messages } from "@/messages";
 import type { CustomStyle } from "@/shared/customStyle";
 
 const SPINE_WIDTH = 96;
@@ -76,6 +77,7 @@ function Row({ row, current, onVisit }: RowProps): ReactElement {
       data-starts-line={startsLine(row)}
       data-is-current={rowHolds(row, current)}
       style={style}
+      title={isSideRow(row) ? messages.sideLine : undefined}
     >
       <span className="history-round">{row.round}</span>
       <span className="history-cell">{cell(first)}</span>

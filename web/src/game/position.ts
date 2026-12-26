@@ -13,6 +13,8 @@ export type Outcome =
   | { readonly kind: "won"; readonly winner: Player }
   | { readonly kind: "drawn"; readonly reason: DrawReason };
 
+export type DecidedOutcome = Exclude<Outcome, { kind: "ongoing" }>;
+
 export type DrawReason = "repetition" | "move-limit";
 
 export type Refusal =

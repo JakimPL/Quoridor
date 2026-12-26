@@ -1,9 +1,10 @@
 import type { BoardGeometry } from "@/board/geometry";
-import type { PerPlayer, Player } from "@/game/player";
+import { FIRST_PLAYER, type PerPlayer, type Player } from "@/game/player";
 import { litPlayer, type Position } from "@/game/position";
 import type { PlayMode } from "@/game/session";
 import { messages } from "@/messages";
-import type { Prospects, RailState } from "@/stage/PlayerRail";
+import { splitPercent } from "@/shared/numbers";
+import type { Prospects, RailRole, RailState } from "@/stage/PlayerRail";
 
 export interface RailSources {
   readonly mode: PlayMode;
@@ -28,14 +29,16 @@ export function describeRailState(player: Player, sources: RailSources): RailSta
   };
 }
 
-function roleOf(player: Player, mode: PlayMode): string | null {
+function roleOf(player: Player, mode: PlayMode): RailRole | null {
   switch (mode.kind) {
     case "analysis":
       return null;
     case "shared-screen":
-      return messages.numberedPlayer(player);
+      return { name: messages.numberedPlayer(player), detail: null };
     case "computer":
-      return mode.humanSide === player ? messages.you : messages.computer(mode.strength);
+      return mode.humanSide === player
+        ? { name: messages.you, detail: null }
+        : { name: messages.computer, detail: messages.strengthName(mode.strength) };
   }
 }
 
@@ -50,7 +53,7 @@ function findProspects(player: Player, sources: RailSources): Prospects | null {
   return {
     steps: position.players[player].stepsToGoal,
     foreseenSteps: foreseen?.players[player].stepsToGoal ?? null,
-    chance: chances?.[player] ?? null,
+    percent: chances === null ? null : splitPercent(chances[FIRST_PLAYER])[player],
     isGoalOnTop: geometry.isGoalOnTop(player),
   };
 }

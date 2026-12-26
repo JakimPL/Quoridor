@@ -6,7 +6,7 @@ import { Icon } from "@/icons/Icon";
 import { MoveText } from "@/icons/MoveText";
 import { PlayerMark } from "@/icons/PlayerMark";
 import { messages } from "@/messages";
-import type { DecidedOutcome, GameResult, StripNotice } from "@/stage/notice";
+import type { GameResult, StripNotice } from "@/stage/notice";
 
 export interface StripMessageActions {
   readonly turnWall: () => void;
@@ -22,7 +22,7 @@ interface StripMessageProps {
 
 export function StripMessage({ notice, actions }: StripMessageProps): ReactElement {
   return (
-    <div className="strip-message" data-notice={notice.kind}>
+    <div className="strip-message">
       <StripContent notice={notice} actions={actions} />
     </div>
   );
@@ -89,7 +89,7 @@ function PinnedWallControls({
 }
 
 function Result({
-  result: { outcome, rounds },
+  result: { outcome, humanSide, rounds },
   onPlayAgain,
 }: {
   readonly result: GameResult;
@@ -99,17 +99,13 @@ function Result({
     <>
       {outcome.kind === "won" && <PlayerMark player={outcome.winner} size={18} />}
       <span className="strip-text">
-        {resultText(outcome)} · {messages.gameLength(rounds)}
+        {messages.result(outcome, humanSide)} · {messages.gameLength(rounds)}
       </span>
       <button className="text-button primary" type="button" onClick={onPlayAgain}>
         {messages.playAgain}
       </button>
     </>
   );
-}
-
-function resultText(outcome: DecidedOutcome): string {
-  return outcome.kind === "won" ? messages.playerWins(outcome.winner) : messages.draw[outcome.reason];
 }
 
 function HintProgress({ hint, stage }: { readonly hint: Hint; readonly stage: HintStage }): ReactElement {

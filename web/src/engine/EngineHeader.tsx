@@ -13,8 +13,8 @@ interface EngineHeaderProps {
 
 export function EngineHeader({ isOn, showsRoutes, onToggle, onToggleRoutes }: EngineHeaderProps): ReactElement {
   return (
-    <div className="engine-header bar" data-region="engine-header">
-      {isOn && <IconButton icon="route" label={messages.routes} aria-pressed={showsRoutes} onClick={onToggleRoutes} />}
+    <div className="engine-header bar" data-region="engine-header" data-is-on={isOn}>
+      <IconButton icon="route" label={messages.routes} aria-pressed={showsRoutes} onClick={onToggleRoutes} />
       <Switch label={messages.engine} hint={messages.engineSwitchHint} isOn={isOn} onToggle={onToggle} />
     </div>
   );

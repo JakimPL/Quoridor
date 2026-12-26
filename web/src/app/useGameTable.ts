@@ -65,13 +65,13 @@ export function useGameTable(
   );
   const engine = useEngineView(shown, isEngineOn, dispatch);
   const hints = useHints(shown, canAct && !isEngineOn);
-  const foreseen = usePositionAfter(readPosition, shown, isEngineOn ? entry.foreseen : null);
+  const foreseen = usePositionAfter(shown, isEngineOn ? entry.foreseen : null);
   const notice = chooseNotice({
     isConnectionLost: [answer, reply, hints].some((part) => part.isUnreachable) || !engine.isConnected,
     isGameBroken: answer.isRefused,
     pinned: entry.pinned,
     refusal: refusals.notice,
-    result: shown === null ? null : findResult(shown),
+    result: shown === null ? null : findResult(shown, session.mode),
     hints,
   });
   return { shown, foreseen, canAct, isComputerThinking: reply.isThinking, entry, engine, hints, notice };

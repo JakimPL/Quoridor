@@ -23,9 +23,21 @@ test("a refused wall can be turned but not placed", async () => {
 });
 
 test("a draw names its reason", () => {
-  const result = { outcome: { kind: "drawn", reason: "repetition" }, rounds: 12 } as const;
-  render(<StripMessage notice={{ kind: "result", result }} actions={ACTIONS} />);
-  expect(screen.getByText(new RegExp(messages.draw.repetition)).textContent).toContain(messages.gameLength(12));
+  const outcome = { kind: "drawn", reason: "repetition" } as const;
+  render(
+    <StripMessage notice={{ kind: "result", result: { outcome, humanSide: null, rounds: 12 } }} actions={ACTIONS} />,
+  );
+  expect(screen.getByText(/^Draw: the same position/).textContent).toContain(messages.gameLength(12));
+});
+
+test.each([
+  [null, "Orange wins"],
+  [1, "You win"],
+  [0, "The computer wins"],
+] as const)("with a human on side %s a win of Orange reads: %s", (humanSide, text) => {
+  const outcome = { kind: "won", winner: 1 } as const;
+  render(<StripMessage notice={{ kind: "result", result: { outcome, humanSide, rounds: 1 } }} actions={ACTIONS} />);
+  expect(screen.getByText(new RegExp(`^${text}`))).toBeDefined();
 });
 
 test("the kind of a hinted move is told in words", () => {

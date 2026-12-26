@@ -5,3 +5,8 @@ export function clamp(value: number, lowest: number, highest: number): number {
 export function toPercent(share: number): number {
   return Math.round(share * 100);
 }
+
+export function splitPercent(firstShare: number): readonly [number, number] {
+  const first = toPercent(firstShare);
+  return [first, 100 - first];
+}
