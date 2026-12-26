@@ -1,0 +1,49 @@
+.history {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  box-shadow:
+    0 -1px var(--edge),
+    0 1px var(--edge);
+}
+
+.history-scroller {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--edge-hi) transparent;
+  scrollbar-width: thin;
+}
+
+.history-round {
+  color: var(--ink-mid);
+  font: 400 11px var(--font-notation);
+}
+
+.move-button {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--ink);
+  font: 700 13px var(--font-notation);
+  white-space: nowrap;
+}
+
+.move-button:hover {
+  background: var(--slab-hi);
+}
+
+.move-button[aria-current="step"] {
+  background: var(--light);
+  color: var(--void);
+}

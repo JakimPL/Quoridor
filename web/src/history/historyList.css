@@ -1,0 +1,25 @@
+.history-list {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 4px;
+}
+
+.history-list-round {
+  display: inline-flex;
+  align-items: center;
+  height: var(--history-row);
+}
+
+.history-list-round .move-button {
+  padding: 0 5px;
+}
+
+.history-list-round[data-line="side"] {
+  border-bottom: 1px dashed var(--edge-hi);
+}
+
+.history-list-round[data-line="side"] .move-button:not([aria-current="step"]) {
+  color: var(--ink-2);
+  font-style: italic;
+  font-weight: 400;
+}

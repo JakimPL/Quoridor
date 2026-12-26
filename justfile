@@ -1,9 +1,42 @@
 set default-list := true
 
 [group("setup")]
-install:
+install: install-page
     uv sync
     uv run pre-commit install --hook-type pre-commit --hook-type pre-push
+
+[group("setup")]
+install-page:
+    pnpm --dir web install --frozen-lockfile
+
+[group("page")]
+build-page:
+    pnpm --dir web build
+
+[group("page")]
+develop-page:
+    pnpm --dir web dev
+
+[group("page")]
+format-page:
+    pnpm --dir web format
+
+[group("page")]
+lint-page:
+    pnpm --dir web check-format
+    pnpm --dir web lint
+    pnpm --dir web check-types
+
+[group("page")]
+test-page:
+    pnpm --dir web test
+
+[group("page")]
+test-page-in-browser: build-page
+    pnpm --dir web test-browser
+
+[group("page")]
+check-page: lint-page test-page test-page-in-browser
 
 [group("quality")]
 format:

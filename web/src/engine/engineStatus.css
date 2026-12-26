@@ -1,0 +1,25 @@
+.engine-status {
+  justify-content: flex-end;
+  padding-right: 6px;
+  color: var(--ink-mid);
+  font: 400 11px var(--font-notation);
+}
+
+.engine-status span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.engine-status i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--light);
+  box-shadow: 0 0 6px var(--light);
+}
+
+.engine-status [data-is-final="true"] i {
+  background: var(--ink-3);
+  box-shadow: none;
+}

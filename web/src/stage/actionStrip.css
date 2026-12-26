@@ -1,0 +1,91 @@
+.strip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding-left: var(--rank-names);
+}
+
+.strip-message {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.strip-message .text-button:first-of-type {
+  margin-left: auto;
+}
+
+.strip-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.strip-move {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 15px var(--font-notation);
+}
+
+.strip-refusal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  animation: strip-shake 0.28s;
+}
+
+@keyframes strip-shake {
+  25% {
+    transform: translateX(-4px);
+  }
+
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+.hint-pips {
+  display: inline-flex;
+  flex: none;
+  gap: 3px;
+}
+
+.hint-pips i {
+  width: 12px;
+  height: 3px;
+  border-radius: 1.5px;
+  background: var(--edge-hi);
+}
+
+.hint-pips i[data-is-lit="true"] {
+  background: var(--light);
+  box-shadow: 0 0 6px var(--light);
+}
+
+.hint-pips[data-is-coming="true"] i {
+  animation: pip-pulse 0.9s ease-in-out infinite alternate;
+}
+
+.hint-pips[data-is-coming="true"] i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.hint-pips[data-is-coming="true"] i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes pip-pulse {
+  to {
+    background: var(--ink-2);
+  }
+}

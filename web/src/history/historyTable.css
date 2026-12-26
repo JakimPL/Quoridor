@@ -1,0 +1,86 @@
+.history-head,
+.history-row {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) var(--spine) minmax(0, 1fr);
+  align-items: center;
+}
+
+.history-head {
+  flex: none;
+  height: var(--history-head);
+  border-bottom: 1px solid var(--edge);
+  scrollbar-gutter: stable;
+}
+
+.history-head .player-mark:first-child {
+  grid-column: 2;
+  justify-self: end;
+  margin-right: 8px;
+}
+
+.history-head .player-mark:last-child {
+  grid-column: 4;
+  margin-left: 8px;
+}
+
+.history-table {
+  position: relative;
+}
+
+.history-row {
+  position: relative;
+  height: var(--history-row);
+}
+
+.history-row[data-is-current="true"] {
+  background: var(--panel);
+}
+
+.history-row > .history-round {
+  padding-right: 8px;
+  text-align: right;
+}
+
+.history-row[data-line="future"] > .history-round {
+  color: var(--ink-3);
+}
+
+.history-cell:nth-child(2) {
+  grid-column: 2;
+  justify-self: end;
+}
+
+.history-cell:nth-child(3) {
+  grid-column: 4;
+}
+
+.history-row[data-line="side"]::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(4px * var(--depth) - 4px);
+  width: 3px;
+  background: var(--edge-hi);
+  content: "";
+}
+
+.history-row[data-line="side"][data-starts-line="true"]::before {
+  top: 3px;
+  border-radius: 2px 2px 0 0;
+}
+
+.history-row[data-line="side"] .move-button:not([aria-current="step"]) {
+  color: var(--ink-2);
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.history-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(30px + (100% - 30px - var(--spine)) / 2);
+  width: var(--spine);
+  background: linear-gradient(var(--edge-hi), var(--edge-hi)) center / 1px 100% no-repeat;
+}

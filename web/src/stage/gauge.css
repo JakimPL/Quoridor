@@ -1,0 +1,39 @@
+.gauge-space {
+  position: relative;
+  grid-row: 1;
+  grid-column: 3;
+}
+
+.gauge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 10px;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--light);
+}
+
+.gauge i {
+  flex: none;
+  min-height: 0;
+  transition: height 0.35s ease;
+}
+
+.gauge i:last-child {
+  flex: 1;
+}
+
+.gauge-middle {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 16px;
+  height: 1px;
+  background: var(--ink-mid);
+  pointer-events: none;
+}

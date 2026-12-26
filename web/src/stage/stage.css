@@ -1,0 +1,17 @@
+.stage {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) var(--strip);
+  row-gap: var(--stage-gap);
+  justify-self: center;
+  width: var(--stage-width);
+  height: var(--stage-height);
+}
+
+.arena {
+  display: flex;
+  flex-direction: column;
+  gap: var(--arena-gap);
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}

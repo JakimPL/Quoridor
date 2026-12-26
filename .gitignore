@@ -22,4 +22,8 @@ htmlcov/
 /dist/
 *.egg-info
 
+node_modules/
+/src/quoridor/page/
+/web/test-results/
+
 .env

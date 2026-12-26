@@ -54,6 +54,37 @@ repos:
         require_serial: true
         pass_filenames: false
 
+      - id: page-format
+        name: page format
+        entry: pnpm --dir web check-format
+        language: system
+        files: ^web/
+        pass_filenames: false
+
+      - id: page-lint
+        name: page lint
+        entry: pnpm --dir web lint
+        language: system
+        files: ^web/
+        require_serial: true
+        pass_filenames: false
+
+      - id: page-types
+        name: page types
+        entry: pnpm --dir web check-types
+        language: system
+        files: ^web/
+        require_serial: true
+        pass_filenames: false
+
+      - id: page-test
+        name: page test
+        entry: pnpm --dir web test
+        language: system
+        files: ^web/
+        stages: [pre-push]
+        pass_filenames: false
+
       - id: pytest
         name: pytest
         entry: just test

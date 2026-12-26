@@ -1,0 +1,37 @@
+.evaluation-graph {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+}
+
+.graph-trace path {
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.graph-trace [data-part="played"] {
+  stroke: var(--light);
+}
+
+.graph-trace [data-part="ahead"] {
+  stroke: var(--ink-3);
+}
+
+.graph-trace[data-line="main"] {
+  stroke-width: 2;
+}
+
+.graph-trace[data-line="side"] {
+  stroke-width: 1.5;
+  stroke-dasharray: 3 2.5;
+}
+
+.graph-head {
+  fill: var(--light);
+  filter: drop-shadow(0 0 5px var(--light));
+}
+
+.evaluation-graph rect {
+  cursor: pointer;
+}

@@ -1,0 +1,23 @@
+.move-form {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  margin-left: 6px;
+}
+
+.move-form .field {
+  font-family: var(--font-notation);
+  font-size: 13px;
+}
+
+.page[data-arrangement="stacked"] .navigation .icon-button {
+  flex: 1;
+}
+
+.page[data-arrangement="stacked"] .move-form {
+  flex: 2;
+}
+
+.page[data-arrangement="stacked"] .move-form .field {
+  font-size: 16px;
+}
