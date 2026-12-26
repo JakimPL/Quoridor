@@ -10,3 +10,7 @@ export function splitPercent(firstShare: number): readonly [number, number] {
   const first = toPercent(firstShare);
   return [first, 100 - first];
 }
+
+export function blend(lowest: number, highest: number, share: number): number {
+  return lowest + (highest - lowest) * share;
+}

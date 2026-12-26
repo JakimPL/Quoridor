@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
 
+import { chooseCandidateLook, type CandidateLook } from "@/board/candidateLook";
 import { MoveBadge } from "@/board/layers/MoveBadge";
 import { MoveShape } from "@/board/layers/MoveShape";
 import { glow, useBoardScene } from "@/board/scene";
@@ -18,17 +19,6 @@ interface Candidate {
   readonly notation: string;
   readonly look: CandidateLook;
 }
-
-interface CandidateLook {
-  readonly fill: number;
-  readonly edge: number;
-  readonly glow: number;
-  readonly badge: number;
-}
-
-const FOCUSED_LOOK: CandidateLook = { fill: 0.96, edge: 1, glow: 12, badge: 1 };
-const UNFOCUSED_LOOK: CandidateLook = { fill: 0.05, edge: 0.18, glow: 0, badge: 0.22 };
-const FAINTEST_GLOW = 1;
 
 export function CandidateMoves({ lines, player, focusedRank }: CandidateMovesProps): ReactElement {
   const candidates = listCandidates(lines, focusedRank).reverse();
@@ -61,8 +51,8 @@ function CandidateShape({
       fillOpacity={look.fill}
       stroke={color}
       strokeOpacity={look.edge}
-      strokeWidth={1.5 * unitsPerPixel}
-      style={look.glow > FAINTEST_GLOW ? glow(color, look.glow * unitsPerPixel) : undefined}
+      strokeWidth={1.25 * unitsPerPixel}
+      style={look.glow > 0 ? glow(color, look.glow * unitsPerPixel) : undefined}
     />
   );
 }
@@ -71,11 +61,6 @@ function listCandidates(lines: readonly EngineLine[], focusedRank: number | null
   return lines.flatMap((line, rank) => {
     const [notation] = line.moves;
     if (notation === undefined) return [];
-    return [{ rank, notation, look: chooseLook(relativeStrength(line, lines), rank, focusedRank) }];
+    return [{ rank, notation, look: chooseCandidateLook(relativeStrength(line, lines), rank, focusedRank) }];
   });
-}
-
-function chooseLook(strength: number, rank: number, focusedRank: number | null): CandidateLook {
-  if (focusedRank !== null) return focusedRank === rank ? FOCUSED_LOOK : UNFOCUSED_LOOK;
-  return { fill: 0.12 + 0.82 * strength, edge: Math.max(0.55, strength), glow: 11 * strength, badge: 1 };
 }

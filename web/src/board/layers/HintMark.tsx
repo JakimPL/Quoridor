@@ -24,9 +24,10 @@ export function HintMark({ hint, stage, player }: HintMarkProps): ReactElement |
           {...geometry.areaRectangle(hint.area)}
           rx="16"
           fill="var(--light)"
-          fillOpacity="0.07"
+          fillOpacity="0.04"
           stroke="var(--light)"
-          strokeWidth={1.5 * unitsPerPixel}
+          strokeOpacity="0.5"
+          strokeWidth={1.25 * unitsPerPixel}
           strokeDasharray={`${7 * unitsPerPixel} ${6 * unitsPerPixel}`}
         />
       );
@@ -37,9 +38,10 @@ export function HintMark({ hint, stage, player }: HintMarkProps): ReactElement |
             notation={hint.move}
             player={player}
             fill={playerColor(player)}
-            stroke="var(--light)"
-            strokeWidth={2 * unitsPerPixel}
-            style={glow("var(--light)", 8 * unitsPerPixel)}
+            fillOpacity={0.4}
+            stroke={playerColor(player)}
+            strokeWidth={1.5 * unitsPerPixel}
+            style={glow(playerColor(player), 4 * unitsPerPixel)}
           />
         </g>
       );

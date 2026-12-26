@@ -67,8 +67,8 @@
   height: 22px;
   border-radius: 2px;
   background: var(--player);
-  box-shadow: 0 0 calc(12px * var(--strength)) var(--player);
-  opacity: calc(0.16 + 0.84 * var(--strength));
+  box-shadow: 0 0 calc(4px * var(--strength)) var(--player);
+  opacity: calc(0.2 + 0.8 * var(--strength));
 }
 
 .engine-notation {
