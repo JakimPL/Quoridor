@@ -45,3 +45,18 @@ def test_a_model_can_be_matched_against_the_hand_written_opponent(
         assert cli.main([*arguments, "--simulations", "4", "--openings", "2", "--opening-moves", "1"]) == 0
         assert cli.main([*arguments[:-1], model, "--simulations", "4", "--openings", "2", "--opening-moves", "1"]) == 0
     assert caplog.text.count("Elo") == 2
+
+
+def test_the_benchmark_reports_every_number_of_parallel_games(
+    hardware_file: Path,
+    tmp_path: Path,
+    experiment: ExperimentSettings,
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    monkeypatch.setattr(cli, "PARALLEL_GAMES", (1, 2))
+    monkeypatch.setattr(ExperimentSettings, "load", lambda path: experiment)
+    arguments = ["--hardware", str(hardware_file), "benchmark", "--experiment", str(tmp_path), "--seconds", "0.1"]
+    with caplog.at_level(logging.INFO):
+        assert cli.main(arguments) == 0
+    assert caplog.text.count("positions per second") == 2
