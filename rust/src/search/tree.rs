@@ -1,10 +1,7 @@
 use std::ops::Range;
 
-use super::Evaluation;
+use super::{Evaluation, SearchSettings};
 use crate::action::Action;
-
-const EXPLORATION: f32 = 1.6;
-const UNVISITED_PENALTY: f32 = 0.2;
 
 pub type EdgeId = usize;
 type NodeId = u32;
@@ -69,10 +66,10 @@ impl Tree {
         }
     }
 
-    pub fn most_promising_edge(&self, node: NodeId) -> Option<EdgeId> {
+    pub fn most_promising_edge(&self, node: NodeId, settings: &SearchSettings) -> Option<EdgeId> {
         let visits: u32 = self.edge_ids(node).map(|edge| self.edges[edge].visits).sum();
-        let exploration = EXPLORATION * ((visits + 1) as f32).sqrt();
-        let value_if_unvisited = self.nodes[node as usize].value_for_mover - UNVISITED_PENALTY;
+        let exploration = settings.exploration * ((visits + 1) as f32).sqrt();
+        let value_if_unvisited = self.nodes[node as usize].value_for_mover - settings.unvisited_penalty;
         let promise = |edge: &Edge| {
             let bonus = exploration * edge.prior / (edge.visits + 1) as f32;
             edge.mean_value().unwrap_or(value_if_unvisited) + bonus

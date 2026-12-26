@@ -3,7 +3,7 @@ use pyo3::prelude::*;
 
 use super::game::Game;
 use crate::geometry::Geometry;
-use crate::search::{Line, RaceEvaluator, Search as EngineSearch};
+use crate::search::{Line, RaceEvaluator, RaceWeights, Search as EngineSearch, SearchSettings};
 
 type LineParts = (Vec<usize>, f32, f32);
 
@@ -17,7 +17,9 @@ impl Search {
     #[new]
     #[pyo3(signature = (game, *, breadth))]
     fn new(game: &Game, breadth: f32) -> PyResult<Self> {
-        EngineSearch::new(game.game.clone(), RaceEvaluator, breadth)
+        let evaluator = RaceEvaluator::new(RaceWeights::TUNED);
+        let settings = SearchSettings::TUNED_FOR_PLAY.with_breadth(breadth);
+        EngineSearch::new(game.game.clone(), evaluator, settings)
             .map(|search| Self { search })
             .map_err(|error| PyValueError::new_err(error.to_string()))
     }

@@ -1,7 +1,7 @@
 use std::fmt;
 
 use super::tree::{EdgeId, Tree};
-use super::{Evaluator, Line};
+use super::{Evaluator, Line, SearchSettings};
 use crate::game::{Game, Outcome};
 use crate::geometry::Geometry;
 
@@ -31,13 +31,14 @@ impl std::error::Error for SearchError {}
 pub struct Search<E> {
     game: Game,
     evaluator: E,
+    settings: SearchSettings,
     tree: Tree,
     simulations: usize,
 }
 
 impl<E: Evaluator> Search<E> {
-    pub fn new(game: Game, evaluator: E, breadth: f32) -> Result<Self, SearchError> {
-        if !(0.0..=1.0).contains(&breadth) {
+    pub fn new(game: Game, evaluator: E, settings: SearchSettings) -> Result<Self, SearchError> {
+        if !(0.0..=1.0).contains(&settings.breadth) {
             return Err(SearchError::Breadth);
         }
         if game.geometry().player_count() != SUPPORTED_PLAYERS {
@@ -47,8 +48,8 @@ impl<E: Evaluator> Search<E> {
             return Err(SearchError::GameOver);
         }
         let mut tree = Tree::default();
-        tree.add_node(None, &evaluator.evaluate(game.geometry(), game.position()).widened(breadth));
-        Ok(Self { game, evaluator, tree, simulations: 0 })
+        tree.add_node(None, &evaluator.evaluate(game.geometry(), game.position()).widened(settings.breadth));
+        Ok(Self { game, evaluator, settings, tree, simulations: 0 })
     }
 
     pub fn geometry(&self) -> &Geometry {
@@ -82,7 +83,7 @@ impl<E: Evaluator> Search<E> {
     fn descend(&mut self) -> Vec<EdgeId> {
         let mut path = Vec::new();
         let mut node = self.tree.root();
-        while let Some(edge) = node.and_then(|node| self.tree.most_promising_edge(node)) {
+        while let Some(edge) = node.and_then(|node| self.tree.most_promising_edge(node, &self.settings)) {
             self.game.advance(self.tree.edge(edge).action);
             path.push(edge);
             node = self.tree.child(edge);
