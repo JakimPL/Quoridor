@@ -3,7 +3,7 @@ use std::sync::Arc;
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 
-use crate::action::Orientation;
+use crate::board::Orientation;
 use crate::geometry::Geometry;
 use crate::rules::Rules;
 
@@ -35,7 +35,6 @@ impl Variant {
         self.geometry.action_count()
     }
 
-    /// Lists every wall slot in action order as (is horizontal, anchor square).
     fn wall_slots(&self) -> Vec<(bool, u8)> {
         self.geometry.slots.iter().map(|slot| (slot.orientation == Orientation::Horizontal, slot.anchor)).collect()
     }

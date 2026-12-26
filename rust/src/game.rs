@@ -18,7 +18,6 @@ pub enum PlayError {
     IllegalAction,
 }
 
-/// A game in progress: every position since the start and the result so far.
 #[derive(Clone, Debug)]
 pub struct Game {
     geometry: Arc<Geometry>,
@@ -47,7 +46,6 @@ impl Game {
         self.positions.len() - 1
     }
 
-    /// Returns the result, checked in the order win, repetition, move limit.
     pub fn outcome(&self) -> Outcome {
         let rules = &self.geometry.rules;
         if let Some(player) = self.position().winner(&self.geometry) {
@@ -62,13 +60,12 @@ impl Game {
         Outcome::Ongoing
     }
 
-    /// Counts how often the current position has occurred. Only positions since the last wall match.
     pub fn occurrences(&self) -> usize {
         let current = self.position();
         self.positions
             .iter()
             .rev()
-            .take_while(|position| position.has_same_walls(current))
+            .take_while(|position| position.walls() == current.walls())
             .filter(|position| *position == current)
             .count()
     }
@@ -92,7 +89,6 @@ impl Game {
         Ok(())
     }
 
-    /// Takes back the last move and tells whether there was one.
     pub fn undo(&mut self) -> bool {
         let has_moves = self.moves_played() > 0;
         if has_moves {

@@ -1,15 +1,15 @@
 use std::fmt;
 
+use crate::board::Board;
+
 pub const MAXIMUM_PLAYERS: usize = 4;
 pub const MAXIMUM_SQUARES: usize = 128;
-pub const MAXIMUM_WIDTH: u8 = 26;
+const MAXIMUM_WIDTH: u8 = 26;
 const MINIMUM_WIDTH: u8 = 2;
 const MINIMUM_WIDTH_FOR_FOUR: u8 = 3;
-/// Two rows would let the pawns lock each other in: each would stand on the other's goal line.
 const MINIMUM_HEIGHT: u8 = 3;
 const MINIMUM_REPETITION_LIMIT: u8 = 2;
 
-/// The settings that define one variant of the game.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Rules {
     pub width: u8,
@@ -17,9 +17,7 @@ pub struct Rules {
     pub walls_per_player: u8,
     pub wall_length: u8,
     pub players: u8,
-    /// Occurrences of one position that draw the game.
     pub repetition_limit: Option<u8>,
-    /// Total moves that draw the game.
     pub move_limit: Option<u16>,
 }
 
@@ -49,7 +47,17 @@ impl fmt::Display for RulesError {
 impl std::error::Error for RulesError {}
 
 impl Rules {
+    pub fn board(&self) -> Board {
+        Board { width: self.width, height: self.height }
+    }
+
     pub fn validate(&self) -> Result<(), RulesError> {
+        self.validate_board()?;
+        self.validate_wall_length()?;
+        self.validate_limits()
+    }
+
+    fn validate_board(&self) -> Result<(), RulesError> {
         let minimum_width = match self.players {
             2 => MINIMUM_WIDTH,
             4 => MINIMUM_WIDTH_FOR_FOUR,
@@ -58,12 +66,18 @@ impl Rules {
         if self.width < minimum_width || self.height < MINIMUM_HEIGHT {
             return Err(RulesError::BoardTooSmall);
         }
-        if self.square_count() > MAXIMUM_SQUARES || self.width > MAXIMUM_WIDTH {
+        if self.width > MAXIMUM_WIDTH || self.board().square_count() > MAXIMUM_SQUARES {
             return Err(RulesError::BoardTooLarge);
         }
-        if self.wall_length == 0 || self.wall_length > self.width.min(self.height) {
-            return Err(RulesError::WallLength);
-        }
+        Ok(())
+    }
+
+    fn validate_wall_length(&self) -> Result<(), RulesError> {
+        let shorter_side = self.width.min(self.height);
+        if (1..=shorter_side).contains(&self.wall_length) { Ok(()) } else { Err(RulesError::WallLength) }
+    }
+
+    fn validate_limits(&self) -> Result<(), RulesError> {
         if self.repetition_limit.is_some_and(|limit| limit < MINIMUM_REPETITION_LIMIT) {
             return Err(RulesError::RepetitionLimit);
         }
@@ -71,9 +85,5 @@ impl Rules {
             return Err(RulesError::MoveLimit);
         }
         Ok(())
-    }
-
-    pub fn square_count(&self) -> usize {
-        usize::from(self.width) * usize::from(self.height)
     }
 }

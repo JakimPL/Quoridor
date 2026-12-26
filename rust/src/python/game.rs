@@ -4,12 +4,12 @@ use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 
 use super::variant::Variant;
-use crate::action::{Action, Orientation};
+use crate::action::Action;
 use crate::bits::members;
+use crate::board::{Orientation, UNREACHABLE};
 use crate::game::{Game as EngineGame, Outcome, PlayError};
 use crate::geometry::Geometry;
 use crate::position::{Position, Setup, WallVerdict};
-use crate::routes::UNREACHABLE;
 
 #[pyclass(frozen, eq, hash, from_py_object, module = "quoridor._engine")]
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
@@ -113,15 +113,14 @@ impl Game {
 
     #[getter]
     fn horizontal_walls(&self) -> Vec<usize> {
-        members(self.position().walls(Orientation::Horizontal)).map(usize::from).collect()
+        members(self.position().walls().anchors(Orientation::Horizontal)).map(usize::from).collect()
     }
 
     #[getter]
     fn vertical_walls(&self) -> Vec<usize> {
-        members(self.position().walls(Orientation::Vertical)).map(usize::from).collect()
+        members(self.position().walls().anchors(Orientation::Vertical)).map(usize::from).collect()
     }
 
-    /// Returns the kind of result and the winner, if any.
     fn outcome(&self) -> (OutcomeKind, Option<usize>) {
         match self.game.outcome() {
             Outcome::Ongoing => (OutcomeKind::Ongoing, None),
@@ -136,7 +135,6 @@ impl Game {
         self.game.legal_actions().into_iter().map(|action| geometry.action_index(action)).collect()
     }
 
-    /// Returns the rule that decides a wall placement and the player it would cut off, if any.
     fn wall_verdict(&self, action: usize) -> PyResult<(WallRule, Option<usize>)> {
         let Action::Wall(slot) = self.action(action)? else {
             return Err(PyValueError::new_err("the action must be a wall placement"));
@@ -160,7 +158,6 @@ impl Game {
         })
     }
 
-    /// Takes back the last move and tells whether there was one.
     fn undo(&mut self) -> bool {
         self.game.undo()
     }
@@ -169,11 +166,10 @@ impl Game {
         Self { game: self.game.clone() }
     }
 
-    /// Returns the steps from every square to the player's goal line, with walls but not pawns.
     fn distances(&self, player: usize) -> PyResult<Vec<Option<u8>>> {
         self.check_player(player)?;
-        let distances = self.position().barriers().distances(self.geometry().goals[player]);
-        Ok(distances[..self.geometry().rules.square_count()]
+        let distances = self.position().walls().barriers().distances(self.geometry().seats[player].goal);
+        Ok(distances[..self.geometry().square_count()]
             .iter()
             .map(|&distance| (distance != UNREACHABLE).then_some(distance))
             .collect())

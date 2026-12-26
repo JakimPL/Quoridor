@@ -1,10 +1,9 @@
 use std::fmt;
 
 use super::Position;
-use crate::action::Orientation;
+use crate::board::Orientation;
 use crate::geometry::Geometry;
 
-/// A position described by its parts, as a person would enter it.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Setup {
     pub horizontal_walls: Vec<u8>,
@@ -46,34 +45,21 @@ impl fmt::Display for SetupError {
 impl std::error::Error for SetupError {}
 
 impl Position {
-    /// Builds a position from its parts and checks it against the rules.
     pub fn from_setup(geometry: &Geometry, setup: &Setup) -> Result<Self, SetupError> {
-        let players = geometry.player_count();
-        if setup.pawns.len() != players || setup.walls_left.len() != players {
-            return Err(SetupError::PlayerCount);
-        }
-        if usize::from(setup.side_to_move) >= players {
-            return Err(SetupError::SideToMove);
-        }
-        if setup.walls_left.iter().any(|&count| count > geometry.rules.walls_per_player) {
-            return Err(SetupError::TooManyWallsLeft);
-        }
-
+        setup.check_players(geometry)?;
         let mut position = Self::initial(geometry);
         position.side_to_move = setup.side_to_move;
-        position.walls_left[..players].copy_from_slice(&setup.walls_left);
+        position.walls_left[..setup.walls_left.len()].copy_from_slice(&setup.walls_left);
         position.place_pawns(geometry, &setup.pawns)?;
         position.place_walls(geometry, Orientation::Horizontal, &setup.horizontal_walls)?;
         position.place_walls(geometry, Orientation::Vertical, &setup.vertical_walls)?;
-        match (0..players).find(|&player| position.route(geometry, player).is_none()) {
-            Some(player) => Err(SetupError::RouteClosed(player)),
-            None => Ok(position),
-        }
+        position.check_routes(geometry)?;
+        Ok(position)
     }
 
     fn place_pawns(&mut self, geometry: &Geometry, pawns: &[u8]) -> Result<(), SetupError> {
         for (player, &square) in pawns.iter().enumerate() {
-            if usize::from(square) >= geometry.rules.square_count() {
+            if usize::from(square) >= geometry.square_count() {
                 return Err(SetupError::PawnOutsideBoard);
             }
             if pawns[..player].contains(&square) {
@@ -86,15 +72,36 @@ impl Position {
 
     fn place_walls(&mut self, geometry: &Geometry, orientation: Orientation, anchors: &[u8]) -> Result<(), SetupError> {
         for &anchor in anchors {
-            let slot = geometry.slot_at(orientation, anchor).ok_or(SetupError::WallOutsideBoard)?;
-            let slot = &geometry.slots[usize::from(slot)];
-            if self.overlaps(slot) {
+            let slot = geometry.find_slot(orientation, anchor).ok_or(SetupError::WallOutsideBoard)?;
+            if self.walls.overlap(slot) {
                 return Err(SetupError::WallsOverlap);
             }
-            if self.crosses(slot) {
+            if self.walls.cross(slot) {
                 return Err(SetupError::WallsCross);
             }
-            self.put_wall(slot);
+            self.walls.put(slot);
+        }
+        Ok(())
+    }
+
+    fn check_routes(&self, geometry: &Geometry) -> Result<(), SetupError> {
+        (0..geometry.player_count())
+            .find(|&player| self.shortest_route(geometry, player).is_none())
+            .map_or(Ok(()), |player| Err(SetupError::RouteClosed(player)))
+    }
+}
+
+impl Setup {
+    fn check_players(&self, geometry: &Geometry) -> Result<(), SetupError> {
+        let players = geometry.player_count();
+        if self.pawns.len() != players || self.walls_left.len() != players {
+            return Err(SetupError::PlayerCount);
+        }
+        if usize::from(self.side_to_move) >= players {
+            return Err(SetupError::SideToMove);
+        }
+        if self.walls_left.iter().any(|&count| count > geometry.rules.walls_per_player) {
+            return Err(SetupError::TooManyWallsLeft);
         }
         Ok(())
     }

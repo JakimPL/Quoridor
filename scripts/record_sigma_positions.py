@@ -8,7 +8,7 @@ import random
 from collections.abc import Sequence
 from pathlib import Path
 from types import ModuleType
-from typing import Final, TypedDict
+from typing import Final, Protocol, TypedDict
 
 from quoridor.game import Action, Orientation, PawnMove, Square, WallPlacement
 from quoridor.game.notation import format_action
@@ -20,6 +20,10 @@ WALL_PROBABILITY: Final = 0.6
 WALLS_PER_PLAYER_BY_SIZE: Final = {5: 6, 7: 8, 9: 10}
 GAMES_PER_BOARD: Final = 8
 MOVES_PER_GAME: Final = 80
+
+
+class SigmaState(Protocol):
+    position_history: dict[object, int]
 
 
 class RecordedTurn(TypedDict):
@@ -47,8 +51,7 @@ def record_game(sigma: ModuleType, size: int, walls_per_player: int, generator: 
     state = sigma.State(boardsize=size, walls_p1=walls_per_player, walls_p2=walls_per_player)
     turns: list[RecordedTurn] = []
     while state.winner() == 0 and len(turns) < MOVES_PER_GAME:
-        # Sigma forbids a third repetition, which is a separate rule from move legality.
-        state.position_history = {}
+        forget_repetitions(state)
         actions: dict[Action, object] = {
             translate(sigma, state, sigma_action): sigma_action for sigma_action in state.get_legal_actions()
         }
@@ -62,6 +65,11 @@ def record_game(sigma: ModuleType, size: int, walls_per_player: int, generator: 
         )
         state = state.next(actions[played])
     return RecordedGame(size=size, walls_per_player=walls_per_player, turns=turns)
+
+
+def forget_repetitions(state: SigmaState) -> None:
+    """Lift Sigma's ban on third repetitions, which these rules treat as a draw."""
+    state.position_history = {}
 
 
 def translate(sigma: ModuleType, state: object, sigma_action: object) -> Action:
