@@ -37,12 +37,27 @@ repos:
         language: system
         types: [python]
         require_serial: true
-        exclude: ^tests/
+        exclude: ^(tests|scripts)/
+
+      - id: cargo-fmt
+        name: cargo fmt
+        entry: cargo fmt --manifest-path rust/Cargo.toml --check
+        language: system
+        types: [rust]
+        pass_filenames: false
+
+      - id: cargo-clippy
+        name: cargo clippy
+        entry: cargo clippy --manifest-path rust/Cargo.toml --all-targets --features python
+        language: system
+        types: [rust]
+        require_serial: true
+        pass_filenames: false
 
       - id: pytest
         name: pytest
         entry: just test
         language: system
-        types: [python]
+        types_or: [python, rust]
         stages: [pre-push]
         pass_filenames: false

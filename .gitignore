@@ -16,6 +16,8 @@ __pycache__/
 htmlcov/
 
 .venv/
+/rust/target/
+*.so
 /build/
 /dist/
 *.egg-info

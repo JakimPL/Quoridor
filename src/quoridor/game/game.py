@@ -1,0 +1,132 @@
+from __future__ import annotations
+
+from collections.abc import Iterable
+from typing import NamedTuple, Self
+
+from quoridor import _engine
+from quoridor._engine import OutcomeKind, WallRule
+from quoridor.game.actions import Action, ActionCodec, Square, WallPlacement
+from quoridor.game.configuration import GameConfiguration
+from quoridor.game.position import Position
+
+
+class IllegalActionError(ValueError):
+    """Raised when an action breaks the rules or the game is already over."""
+
+
+class Outcome(NamedTuple):
+    """The result of a game. The winner is set only when the game is won."""
+
+    kind: OutcomeKind
+    winner: int | None
+
+    @property
+    def is_over(self) -> bool:
+        return self.kind != OutcomeKind.Ongoing
+
+
+class WallCheck(NamedTuple):
+    """The rule that decides whether a wall may be placed.
+
+    The player is set only when the wall would close that player's last route.
+    """
+
+    rule: WallRule
+    player: int | None
+
+    @property
+    def is_legal(self) -> bool:
+        return self.rule == WallRule.Legal
+
+
+class Game:
+    """A game in progress, played by the rules in `docs/rules.md`.
+
+    This is the entry point for code that works with single games, such as the API. Search and
+    self-play run inside the engine.
+    """
+
+    def __init__(self, configuration: GameConfiguration) -> None:
+        self._configuration = configuration
+        self._codec = ActionCodec(configuration)
+        self._engine = _engine.Game(configuration.create_variant())
+
+    @classmethod
+    def from_position(cls, configuration: GameConfiguration, position: Position) -> Self:
+        """Start a game from any position.
+
+        Raises:
+            ValueError: If the position breaks a rule, such as a wall that closes the last route.
+        """
+        game = cls(configuration)
+        game._engine = _engine.Game.from_setup(
+            configuration.create_variant(),
+            horizontal_walls=game._square_indices(position.horizontal_walls),
+            vertical_walls=game._square_indices(position.vertical_walls),
+            pawns=game._square_indices(position.pawns),
+            walls_left=list(position.walls_left),
+            side_to_move=position.side_to_move,
+        )
+        return game
+
+    @property
+    def configuration(self) -> GameConfiguration:
+        return self._configuration
+
+    @property
+    def side_to_move(self) -> int:
+        return self._engine.side_to_move
+
+    @property
+    def moves_played(self) -> int:
+        return self._engine.moves_played
+
+    @property
+    def outcome(self) -> Outcome:
+        return Outcome(*self._engine.outcome())
+
+    @property
+    def position(self) -> Position:
+        return Position(
+            horizontal_walls=self._squares(self._engine.horizontal_walls),
+            vertical_walls=self._squares(self._engine.vertical_walls),
+            pawns=self._squares(self._engine.pawns),
+            walls_left=tuple(self._engine.walls_left),
+            side_to_move=self._engine.side_to_move,
+        )
+
+    def legal_actions(self) -> list[Action]:
+        """List every legal action. The list is empty once the game is over."""
+        return [self._codec.decode(index) for index in self._engine.legal_actions()]
+
+    def check_wall(self, placement: WallPlacement) -> WallCheck:
+        """Explain whether the player to move may place a wall, and which rule forbids it."""
+        return WallCheck(*self._engine.wall_verdict(self._codec.encode(placement)))
+
+    def play(self, action: Action) -> None:
+        """Play one action for the player to move.
+
+        Raises:
+            IllegalActionError: If the action is illegal or the game is over.
+        """
+        index = self._codec.encode(action)
+        if index not in self._engine.legal_actions():
+            raise IllegalActionError(f"the action must be legal in the current position: {action}")
+        self._engine.play(index)
+
+    def undo(self) -> bool:
+        """Take back the last move and tell whether there was one."""
+        return self._engine.undo()
+
+    def distance_to_goal(self, player: int) -> int:
+        """Count the steps on the player's shortest route, with walls but not pawns in the way."""
+        distance = self._engine.distances(player)[self._engine.pawns[player]]
+        if distance is None:
+            raise AssertionError("the route rule guarantees every player a route")
+        return distance
+
+    def _square_indices(self, squares: Iterable[Square]) -> list[int]:
+        return [self._codec.square_index(square) for square in squares]
+
+    def _squares(self, indices: Iterable[int]) -> tuple[Square, ...]:
+        return tuple(self._codec.square_at(index) for index in indices)

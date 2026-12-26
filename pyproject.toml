@@ -22,6 +22,7 @@ dev = [
     "black==26.12.0",
     "isort==9.0.2",
     "mypy==2.5.0",
+    "open-spiel==2.0.2",
     "pre-commit==4.7.0",
     "pylint==4.2.1",
     "pylint-pydantic==0.4.1",
@@ -31,11 +32,23 @@ dev = [
 ]
 
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["maturin>=1.17,<2"]
+build-backend = "maturin"
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/quoridor"]
+[tool.maturin]
+manifest-path = "rust/Cargo.toml"
+module-name = "quoridor._engine"
+python-source = "src"
+features = ["python"]
+editable-profile = "release"
+
+[tool.uv]
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "rust/Cargo.toml" },
+    { file = "rust/Cargo.lock" },
+    { file = "rust/src/**/*.rs" },
+]
 
 [tool.black]
 line-length = 120
@@ -49,12 +62,16 @@ known_first_party = ["quoridor"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["src", "tests"]
+files = ["src", "tests", "scripts"]
 mypy_path = ["src", "."]
 explicit_package_bases = true
 disallow_subclassing_any = true
 warn_unused_ignores = true
 plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = "pyspiel"
+ignore_missing_imports = true
 
 [tool.pydantic-mypy]
 init_forbid_extra = true
@@ -63,6 +80,7 @@ warn_required_dynamic_aliases = true
 
 [tool.pylint.main]
 load-plugins = ["pylint_pydantic"]
+prefer-stubs = true
 
 [tool.pylint.format]
 max-line-length = 120
@@ -79,6 +97,7 @@ disable = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--import-mode=importlib"
+pythonpath = ["."]
 
 [tool.coverage.run]
 source = ["quoridor"]
