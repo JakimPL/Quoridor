@@ -32,7 +32,7 @@ pub enum WallRule {
 
 #[pyclass(module = "quoridor._engine")]
 pub struct Game {
-    game: EngineGame,
+    pub game: EngineGame,
 }
 
 impl Game {

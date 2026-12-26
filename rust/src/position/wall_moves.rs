@@ -56,7 +56,7 @@ impl Position {
     fn keeps_every_route(&self, geometry: &Geometry, slot: &WallSlot, routes: &KnownRoutes) -> bool {
         !self.walls.could_close_an_area_with(slot)
             || (0..geometry.player_count()).all(|player| {
-                routes[player].is_some_and(|route| !cuts(slot, &route)) || self.keeps_a_route(geometry, slot, player)
+                routes[player].is_some_and(|route| !route.is_cut_by(slot)) || self.keeps_a_route(geometry, slot, player)
             })
     }
 
@@ -67,8 +67,4 @@ impl Position {
     fn keeps_a_route(&self, geometry: &Geometry, slot: &WallSlot, player: usize) -> bool {
         self.walls.barriers().with(slot).connects(self.pawns[player], geometry.seats[player].goal)
     }
-}
-
-fn cuts(slot: &WallSlot, route: &Route) -> bool {
-    route.crossed.along(slot.orientation) & slot.grooves != 0
 }

@@ -1,4 +1,4 @@
-use super::{Barriers, Direction, Grooves};
+use super::{Barriers, Direction, Grooves, WallSlot};
 use crate::bits::{SquareSet, lowest_member, singleton};
 use crate::rules::MAXIMUM_SQUARES;
 
@@ -6,6 +6,13 @@ use crate::rules::MAXIMUM_SQUARES;
 pub struct Route {
     pub crossed: Grooves,
     pub length: u8,
+}
+
+impl Route {
+    #[inline]
+    pub fn is_cut_by(&self, slot: &WallSlot) -> bool {
+        self.crossed.along(slot.orientation) & slot.grooves != 0
+    }
 }
 
 struct Flood {

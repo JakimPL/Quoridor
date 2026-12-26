@@ -74,6 +74,10 @@ class Game:
         return self._configuration
 
     @property
+    def codec(self) -> ActionCodec:
+        return self._codec
+
+    @property
     def side_to_move(self) -> int:
         return self._engine.side_to_move
 
@@ -124,6 +128,10 @@ class Game:
         if distance is None:
             raise AssertionError("the route rule guarantees every player a route")
         return distance
+
+    def start_engine_search(self, breadth: float) -> _engine.Search:
+        """Start a search from the current position. Later moves leave the search unchanged."""
+        return _engine.Search(self._engine, breadth=breadth)
 
     def _square_indices(self, squares: Iterable[Square]) -> list[int]:
         return [self._codec.square_index(square) for square in squares]

@@ -5,6 +5,7 @@ pub mod game;
 pub mod geometry;
 pub mod position;
 pub mod rules;
+pub mod search;
 
 #[cfg(feature = "python")]
 mod python;

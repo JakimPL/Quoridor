@@ -84,9 +84,13 @@ impl Game {
         if !self.position().is_legal(&self.geometry, action) {
             return Err(PlayError::IllegalAction);
         }
-        let next = self.position().after(&self.geometry, action);
-        self.positions.push(next);
+        self.advance(action);
         Ok(())
+    }
+
+    pub(crate) fn advance(&mut self, legal_action: Action) {
+        let next = self.position().after(&self.geometry, legal_action);
+        self.positions.push(next);
     }
 
     pub fn undo(&mut self) -> bool {
