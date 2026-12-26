@@ -13,6 +13,7 @@ export default defineConfig({
     baseURL: SERVER_ADDRESS,
     channel: "chrome",
     headless: true,
+    launchOptions: { args: ["--disable-gpu"] },
     viewport: { width: 1440, height: 900 },
     trace: "retain-on-failure",
   },
