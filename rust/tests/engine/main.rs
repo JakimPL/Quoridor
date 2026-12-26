@@ -1,3 +1,4 @@
+mod neural_view;
 mod plain_board;
 mod random_play;
 mod route_rule;

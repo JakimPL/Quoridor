@@ -93,6 +93,10 @@ impl Game {
         self.positions.push(next);
     }
 
+    pub(crate) fn rewind(&mut self, moves: usize) {
+        self.positions.truncate(self.positions.len() - moves);
+    }
+
     pub fn undo(&mut self) -> bool {
         let has_moves = self.moves_played() > 0;
         if has_moves {

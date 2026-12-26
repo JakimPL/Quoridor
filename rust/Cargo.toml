@@ -10,9 +10,13 @@ name = "quoridor_engine"
 crate-type = ["cdylib", "rlib"]
 
 [features]
-python = ["dep:pyo3"]
+python = ["dep:pyo3", "dep:numpy"]
 
 [dependencies]
+numpy = { version = "0.30", optional = true }
+rand = "0.10"
+rand_distr = "0.6"
+rayon = "1.12"
 pyo3 = { version = "0.30", features = ["abi3-py312"], optional = true }
 
 [profile.release]
