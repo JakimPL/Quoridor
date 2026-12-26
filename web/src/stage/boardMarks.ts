@@ -1,4 +1,4 @@
-import type { GameTable } from "@/app/useGameTable";
+import type { GameTable } from "@/stage/useGameTable";
 import type { BoardMarks, EngineMarks } from "@/board/marks";
 import type { EngineView } from "@/engine/useEngineView";
 

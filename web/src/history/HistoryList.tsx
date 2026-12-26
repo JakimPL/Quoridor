@@ -2,7 +2,7 @@ import "@/history/historyList.css";
 
 import type { ReactElement } from "react";
 
-import type { HistoryProps } from "@/history/HistoryPanel";
+import type { HistoryProps } from "@/history/historyProps";
 import { MoveButton } from "@/history/MoveButton";
 import { isSideRow, layRows, startsLine } from "@/history/rows";
 

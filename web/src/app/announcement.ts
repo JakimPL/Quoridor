@@ -1,4 +1,4 @@
-import type { GameTable } from "@/app/useGameTable";
+import type { GameTable } from "@/stage/useGameTable";
 import { hintKind } from "@/engine/hint";
 import { messages } from "@/messages";
 

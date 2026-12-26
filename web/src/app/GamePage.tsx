@@ -6,7 +6,7 @@ import { describeMoment } from "@/app/announcement";
 import { facesSecondPlayer } from "@/app/facing";
 import { PageHeader } from "@/app/PageHeader";
 import type { TableView } from "@/app/tableView";
-import { useGameTable } from "@/app/useGameTable";
+import { useGameTable } from "@/stage/useGameTable";
 import { usePageActions, usePageKeyboard } from "@/app/usePageActions";
 import { BoardGeometry } from "@/board/geometry";
 import { EngineHeader } from "@/engine/EngineHeader";

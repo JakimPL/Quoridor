@@ -5,7 +5,7 @@ import type { ReactElement } from "react";
 import { FIRST_PLAYER, SECOND_PLAYER } from "@/game/player";
 import type { MoveNode, NodeId } from "@/game/tree";
 import { EvaluationGraph } from "@/history/EvaluationGraph";
-import type { HistoryProps } from "@/history/HistoryPanel";
+import type { HistoryProps } from "@/history/historyProps";
 import { MoveButton } from "@/history/MoveButton";
 import { isSideRow, layRows, rowHolds, startsLine, type HistoryRow } from "@/history/rows";
 import { PlayerMark } from "@/icons/PlayerMark";

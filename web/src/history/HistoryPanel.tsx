@@ -2,21 +2,12 @@ import "@/history/historyPanel.css";
 
 import type { ReactElement } from "react";
 
-import type { GameTree, NodeId } from "@/game/tree";
-import type { Evaluations } from "@/history/graph";
 import { HistoryList } from "@/history/HistoryList";
+import type { HistoryProps } from "@/history/historyProps";
 import { HistoryHead, HistoryTable } from "@/history/HistoryTable";
 import { useCurrentMoveInView } from "@/history/useCurrentMoveInView";
 import type { PageMetrics } from "@/layout/metrics";
 import { messages } from "@/messages";
-
-export interface HistoryProps {
-  readonly tree: GameTree;
-  readonly current: NodeId;
-  readonly evaluations: Evaluations | null;
-  readonly playedPath: ReadonlySet<NodeId>;
-  readonly onVisit: (node: NodeId) => void;
-}
 
 interface HistoryPanelProps extends HistoryProps {
   readonly metrics: PageMetrics;

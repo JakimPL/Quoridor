@@ -2,8 +2,8 @@ import "@/stage/stage.css";
 
 import type { ReactElement } from "react";
 
-import { gatherBoardMarks } from "@/app/boardMarks";
-import type { GameTable } from "@/app/useGameTable";
+import { gatherBoardMarks } from "@/stage/boardMarks";
+import type { GameTable } from "@/stage/useGameTable";
 import type { BoardScene } from "@/board/scene";
 import { FIRST_PLAYER, opponentOf, SECOND_PLAYER } from "@/game/player";
 import type { PlayMode } from "@/game/session";

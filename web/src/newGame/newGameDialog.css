@@ -204,6 +204,15 @@
     gap: 12px;
   }
 
+  .new-game footer {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .new-game footer p {
+    flex: 0 0 100%;
+  }
+
   .setup-board {
     grid-template-columns: minmax(0, 1fr);
   }
