@@ -1,26 +1,5 @@
 :root {
-  --void: #06080c;
-  --panel: #0b0e15;
-  --slab: #1a2230;
-  --slab-hi: #27324a;
-  --edge: #222b3a;
-  --edge-hi: #52607c;
-  --ink: #e8edf5;
-  --ink-2: #99a5b8;
-  --ink-mid: #7d899d;
-  --ink-3: #4f5b6e;
-  --light: #f5f9ff;
-  --wall: #d3dbe7;
-  --blue: #3f97f5;
-  --blue-deep: #1a5cb0;
-  --orange: #e3802a;
-  --orange-deep: #a3530e;
-  --danger: #ff5468;
-  --danger-ink: #2b0508;
-  --font-text: "Lato", "Avenir Next", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
-  --font-notation: "Hack", ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
   --radius: 4px;
-  color-scheme: dark;
 }
 
 * {
@@ -39,6 +18,7 @@ body {
   background: var(--void);
   color: var(--ink);
   font: 14px/1.4 var(--font-text);
+  font-variant-numeric: tabular-nums;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -63,14 +43,6 @@ button {
 :focus-visible {
   outline: 2px solid var(--light);
   outline-offset: 2px;
-}
-
-[data-player="0"] {
-  --player: var(--blue);
-}
-
-[data-player="1"] {
-  --player: var(--orange);
 }
 
 @media (prefers-reduced-motion: reduce) {

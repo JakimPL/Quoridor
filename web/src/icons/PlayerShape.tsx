@@ -5,8 +5,8 @@ import { FIRST_PLAYER, type PerPlayer, type Player } from "@/game/player";
 
 const DIAMOND_HALF_SIDE = 0.78;
 const DIAMOND_CORNER = 0.22;
-const COLORS: PerPlayer<string> = ["var(--blue)", "var(--orange)"];
-const DEEP_COLORS: PerPlayer<string> = ["var(--blue-deep)", "var(--orange-deep)"];
+const COLORS: PerPlayer<string> = ["var(--player-first)", "var(--player-second)"];
+const DEEP_COLORS: PerPlayer<string> = ["var(--player-first-deep)", "var(--player-second-deep)"];
 
 type Paint = Pick<
   SVGProps<SVGElement>,

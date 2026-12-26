@@ -1,0 +1,29 @@
+:root {
+  --void: #08080a;
+  --panel: #0d0d11;
+  --slab: #1c1c24;
+  --slab-hi: #2c2b3a;
+  --edge: #25252e;
+  --edge-hi: #5f5e73;
+  --ink: #eeecf4;
+  --ink-2: #a6a4b6;
+  --ink-mid: #89879c;
+  --ink-3: #6b6980;
+  --light: #fbfaff;
+  --wall: #dedce9;
+  --player-first: #ffd028;
+  --player-first-deep: #a57c00;
+  --player-second: #a089ff;
+  --player-second-deep: #5c41d8;
+  --danger: #f0304f;
+  --danger-ink: #2b0508;
+  color-scheme: dark;
+}
+
+[data-player="0"] {
+  --player: var(--player-first);
+}
+
+[data-player="1"] {
+  --player: var(--player-second);
+}

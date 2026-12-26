@@ -36,7 +36,7 @@ beforeEach(() => {
 
 test("a game against the computer starts with the chosen side and strength", async () => {
   openDialog();
-  await userEvent.click(screen.getByRole("radio", { name: /^Orange/ }));
+  await userEvent.click(screen.getByRole("radio", { name: new RegExp(`^${setup.sides.second.name}`) }));
   await userEvent.click(screen.getByRole("radio", { name: "Easy" }));
   await start();
   expect(onStart.mock.calls[0]?.[0].mode).toEqual({ kind: "computer", humanSide: 1, strength: "easy" });

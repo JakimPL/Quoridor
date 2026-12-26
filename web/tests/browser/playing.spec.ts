@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 
+import { FIRST_PLAYER } from "@/game/player";
 import { messages } from "@/messages";
 import { openGame, SHARED_SCREEN } from "./savedGame";
 import { Table } from "./table";
@@ -10,7 +11,8 @@ test("two people play steps and walls on one screen", async ({ page }) => {
   await table.play("e2", "e8", "d4h");
   await expect(table.placedWalls).toHaveCount(1);
   await expect(table.moves).toHaveText(["e2", "e8", "d4h"]);
-  await expect(page.getByRole("group", { name: /^Blue, Player 1\. 9 walls left/ })).toBeVisible();
+  const summary = new RegExp(`^${messages.playerName(FIRST_PLAYER)}, Player 1\\. 9 walls left`);
+  await expect(page.getByRole("group", { name: summary })).toBeVisible();
 });
 
 test("a refused wall explains itself and is not placed", async ({ page }) => {
@@ -29,7 +31,9 @@ test("a wall that would shut a player in names the player", async ({ page }) => 
   await openGame(page, { mode: SHARED_SCREEN, moves });
   const table = new Table(page);
   await table.point("e2h");
-  await expect(page.locator(".board-label")).toHaveText("This would leave Blue with no way to reach the goal.");
+  await expect(page.locator(".board-label")).toHaveText(
+    `This would leave ${messages.playerName(FIRST_PLAYER)} with no way to reach the goal.`,
+  );
 });
 
 test("moves can be typed", async ({ page }) => {
@@ -76,7 +80,7 @@ test("a finished game names the winner and can be played again", async ({ page }
   await openGame(page, { mode: SHARED_SCREEN, moves: race });
   const table = new Table(page);
   await table.play("d8", "a4h", "d9");
-  await expect(table.notice).toContainText("Blue wins · 9 moves");
+  await expect(table.notice).toContainText(`${messages.playerName(FIRST_PLAYER)} wins · 9 moves`);
   await table.button(messages.playAgain).click();
   await expect(table.moves).toHaveCount(0);
   await table.play("e2");

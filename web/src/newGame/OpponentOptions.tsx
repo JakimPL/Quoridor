@@ -16,7 +16,7 @@ interface OpponentOptionsProps {
   readonly onTurnsBoard: (turnsBoard: boolean) => void;
 }
 
-const SIDES: readonly SideChoice[] = ["blue", "orange", "random"];
+const SIDES: readonly SideChoice[] = ["first", "second", "random"];
 const SIDE_CARDS = SIDES.map((value) => ({ value, ...messages.setup.sides[value] }));
 
 export function OpponentOptions(props: OpponentOptionsProps): ReactElement {

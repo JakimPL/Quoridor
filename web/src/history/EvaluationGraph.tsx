@@ -124,8 +124,8 @@ function RunArea({
       <clipPath id={`${clipId}-second`}>
         <rect x={middle} width={middle} height={height} />
       </clipPath>
-      <path d={area} fill="var(--blue)" fillOpacity="0.38" clipPath={`url(#${clipId}-first)`} />
-      <path d={area} fill="var(--orange)" fillOpacity="0.38" clipPath={`url(#${clipId}-second)`} />
+      <path d={area} fill="var(--player-first)" fillOpacity="0.38" clipPath={`url(#${clipId}-first)`} />
+      <path d={area} fill="var(--player-second)" fillOpacity="0.38" clipPath={`url(#${clipId}-second)`} />
     </>
   );
 }

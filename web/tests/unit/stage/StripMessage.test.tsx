@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 
+import { SECOND_PLAYER } from "@/game/player";
 import { messages } from "@/messages";
 import { StripMessage, type StripMessageActions } from "@/stage/StripMessage";
 
@@ -31,11 +32,11 @@ test("a draw names its reason", () => {
 });
 
 test.each([
-  [null, "Orange wins"],
+  [null, `${messages.playerName(SECOND_PLAYER)} wins`],
   [1, "You win"],
   [0, "The computer wins"],
-] as const)("with a human on side %s a win of Orange reads: %s", (humanSide, text) => {
-  const outcome = { kind: "won", winner: 1 } as const;
+] as const)("with a human on side %s a win of the second player reads: %s", (humanSide, text) => {
+  const outcome = { kind: "won", winner: SECOND_PLAYER } as const;
   render(<StripMessage notice={{ kind: "result", result: { outcome, humanSide, rounds: 1 } }} actions={ACTIONS} />);
   expect(screen.getByText(new RegExp(`^${text}`))).toBeDefined();
 });

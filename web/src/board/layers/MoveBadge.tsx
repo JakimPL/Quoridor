@@ -26,7 +26,7 @@ export function MoveBadge({ notation, label, player, opacity }: MoveBadgeProps):
         stroke={playerColor(player)}
         strokeWidth={1.5 * unitsPerPixel}
       />
-      <text x={x} y={y + 0.5 * unitsPerPixel} fontSize={10.5 * unitsPerPixel} fill="white">
+      <text x={x} y={y + 0.5 * unitsPerPixel} fontSize={10.5 * unitsPerPixel} fill="var(--ink)">
         {label}
       </text>
     </g>

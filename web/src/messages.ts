@@ -1,7 +1,7 @@
 import type { DecidedOutcome, DrawReason, Refusal, RefusedVerdict } from "@/game/position";
 import type { PerPlayer, Player } from "@/game/player";
 
-const PLAYER_NAMES: PerPlayer<string> = ["Blue", "Orange"];
+const PLAYER_NAMES: PerPlayer<string> = ["Yellow", "Violet"];
 const STRENGTH_NAMES: ReadonlyMap<string, string> = new Map([
   ["easy", "Easy"],
   ["medium", "Medium"],
@@ -41,7 +41,7 @@ export const messages = {
 
   board: "Board",
   boardDescription: (width: number, height: number, pawns: PerPlayer<string>, walls: readonly string[]): string =>
-    `Board ${width} by ${height}. Blue pawn on ${pawns[0]}, Orange pawn on ${pawns[1]}. ` +
+    `Board ${width} by ${height}. ${PLAYER_NAMES[0]} pawn on ${pawns[0]}, ${PLAYER_NAMES[1]} pawn on ${pawns[1]}. ` +
     `Walls: ${walls.length === 0 ? "none" : walls.join(", ")}.`,
 
   you: "You",
@@ -55,8 +55,8 @@ export const messages = {
     (isToMove ? " Their turn." : ""),
   playerProspects: (steps: number, percent: number | null): string =>
     ` ${steps} steps to the goal.` + (percent === null ? "" : ` ${percent} percent chance to win.`),
-  gauge: ([bluePercent, orangePercent]: PerPlayer<number>): string =>
-    `Chance to win: Blue ${bluePercent} percent, Orange ${orangePercent} percent`,
+  gauge: (percents: PerPlayer<number>): string =>
+    `Chance to win: ${PLAYER_NAMES[0]} ${percents[0]} percent, ${PLAYER_NAMES[1]} ${percents[1]} percent`,
 
   turnOf: (player: Player): string => `${playerName(player)} to move`,
   computerThinks: (player: Player): string => `${playerName(player)} is thinking`,
@@ -102,8 +102,8 @@ export const messages = {
     },
     side: "You play",
     sides: {
-      blue: { name: "Blue", detail: "Moves first" },
-      orange: { name: "Orange", detail: "Moves second" },
+      first: { name: PLAYER_NAMES[0], detail: "Moves first" },
+      second: { name: PLAYER_NAMES[1], detail: "Moves second" },
       random: { name: "Surprise me", detail: "Either side" },
     },
     strength: "Strength",

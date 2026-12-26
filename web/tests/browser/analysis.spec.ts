@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 
+import { FIRST_PLAYER } from "@/game/player";
 import { messages } from "@/messages";
 import { AGAINST_COMPUTER, MIDDLE_GAME, openGame } from "./savedGame";
 import { Table } from "./table";
@@ -9,7 +10,8 @@ test("the engine ranks five lines and marks them on the board", async ({ page })
   const table = new Table(page);
   await expect(table.engineLines).toHaveCount(5);
   await expect(table.layer("candidates").locator("text")).toHaveText(["5", "4", "3", "2", "1"]);
-  await expect(page.getByRole("img", { name: /^Chance to win: Blue \d+ percent/ })).toBeVisible();
+  const gauge = new RegExp(`^Chance to win: ${messages.playerName(FIRST_PLAYER)} \\d+ percent`);
+  await expect(page.getByRole("img", { name: gauge })).toBeVisible();
   await table.waitForFullAnalysis();
 });
 

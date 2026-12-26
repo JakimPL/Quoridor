@@ -45,7 +45,7 @@ function Pawn({ player, square, isLit }: PawnProps): ReactElement {
         player={player}
         center={center}
         radius={SQUARE_SIZE * 0.11}
-        fill="white"
+        fill="var(--light)"
         fillOpacity={isLit ? 0.6 : 0.22}
       />
     </g>

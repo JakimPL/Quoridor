@@ -70,3 +70,9 @@ just check-page
 ```
 
 Run `just` to see every available command.
+
+## Credits
+
+The page uses the [B612](https://b612-font.com/) typeface, licensed under the SIL Open Font License 1.1.
+The font files and the license are bundled with the page, so it looks the same on every computer
+and works offline.

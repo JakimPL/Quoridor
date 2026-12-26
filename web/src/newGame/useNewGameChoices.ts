@@ -31,7 +31,7 @@ export interface NewGameChoices {
 
 export function useNewGameChoices(strengths: readonly string[], turnsBoardNow: boolean): NewGameChoices {
   const [opponent, setOpponent] = useState<PlayMode["kind"]>("computer");
-  const [side, setSide] = useState<SideChoice>("blue");
+  const [side, setSide] = useState<SideChoice>("first");
   const [chosenStrength, setStrength] = useState<string | null>(null);
   const [turnsBoard, setTurnsBoard] = useState(turnsBoardNow);
   const [texts, setTexts] = useState(STANDARD_TEXTS);

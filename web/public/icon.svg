@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 32 32">
-  <rect x="-3" y="-3" width="32" height="32" rx="6" fill="#0b0e15" />
-  <g fill="#27324a">
+  <rect x="-3" y="-3" width="32" height="32" rx="6" fill="#0d0d11" />
+  <g fill="#2c2b3a">
     <rect x="1" y="1" width="10" height="10" rx="2" />
     <rect x="15" y="1" width="10" height="10" rx="2" />
     <rect x="1" y="15" width="10" height="10" rx="2" />
     <rect x="15" y="15" width="10" height="10" rx="2" />
   </g>
-  <rect y="11.6" width="26" height="2.8" rx="1.4" fill="#d3dbe7" />
-  <circle cx="20" cy="6" r="2.8" fill="#3f97f5" />
-  <rect x="3.8" y="17.8" width="4.4" height="4.4" rx="1" transform="rotate(45 6 20)" fill="#e3802a" />
+  <rect y="11.6" width="26" height="2.8" rx="1.4" fill="#dedce9" />
+  <circle cx="20" cy="6" r="2.8" fill="#ffd028" />
+  <rect x="3.8" y="17.8" width="4.4" height="4.4" rx="1" transform="rotate(45 6 20)" fill="#a089ff" />
 </svg>

@@ -15,6 +15,8 @@
     "test-browser": "playwright test"
   },
   "dependencies": {
+    "@fontsource/b612": "6.0.0",
+    "@fontsource/b612-mono": "6.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

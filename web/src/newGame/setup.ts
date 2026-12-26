@@ -6,7 +6,7 @@ import type { PlayMode } from "@/game/session";
 export type SetupField = keyof GameConfiguration;
 export type SetupTexts = Readonly<Record<SetupField, string>>;
 export type SetupProblem = SetupField | "squares";
-export type SideChoice = "blue" | "orange" | "random";
+export type SideChoice = "first" | "second" | "random";
 export type PresetName = "standard" | "small" | "large";
 
 export type SetupReading =
@@ -101,9 +101,9 @@ export function readSetup(texts: SetupTexts): SetupReading {
 
 export function chooseSide(choice: SideChoice, random: number): Player {
   switch (choice) {
-    case "blue":
+    case "first":
       return FIRST_PLAYER;
-    case "orange":
+    case "second":
       return SECOND_PLAYER;
     case "random":
       return random < 0.5 ? FIRST_PLAYER : SECOND_PLAYER;

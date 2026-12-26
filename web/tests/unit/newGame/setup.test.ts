@@ -38,5 +38,5 @@ test("a changed board matches no preset", () => {
 
 test("a surprise side can be either", () => {
   expect([chooseSide("random", 0.2), chooseSide("random", 0.8)]).toEqual([0, 1]);
-  expect([chooseSide("blue", 0.8), chooseSide("orange", 0.2)]).toEqual([0, 1]);
+  expect([chooseSide("first", 0.8), chooseSide("second", 0.2)]).toEqual([0, 1]);
 });
