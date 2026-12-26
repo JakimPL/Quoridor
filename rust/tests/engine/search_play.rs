@@ -3,14 +3,21 @@ use std::sync::Arc;
 use quoridor_engine::action::Action;
 use quoridor_engine::game::{Game, Outcome};
 use quoridor_engine::position::{Position, Setup};
-use quoridor_engine::search::{RaceEvaluator, Search, SearchError};
+use quoridor_engine::search::{RaceEvaluator, RaceWeights, Search, SearchError, SearchSettings};
 
 use crate::random_play::RandomPlayer;
 use crate::variants::unlimited_variant;
 
+type RaceSearch = Search<RaceEvaluator>;
+
 const RANDOM_OPENING_MOVES: usize = 4;
 const NARROW: f32 = 0.0;
 const WIDE: f32 = 0.25;
+
+fn start_search(game: &Game, breadth: f32) -> Result<RaceSearch, SearchError> {
+    let settings = SearchSettings::TUNED_FOR_PLAY.with_breadth(breadth);
+    Search::new(game.clone(), RaceEvaluator::new(RaceWeights::TUNED), settings)
+}
 
 fn small_game(pawns: [u8; 2], walls_left: [u8; 2]) -> Game {
     let geometry = Arc::new(unlimited_variant(5, 5, 5, 2, 2));
@@ -26,7 +33,7 @@ fn small_game(pawns: [u8; 2], walls_left: [u8; 2]) -> Game {
 }
 
 fn best_action(game: &Game, simulations: usize) -> Action {
-    let mut search = Search::new(game.clone(), RaceEvaluator, NARROW).expect("the game must be in progress");
+    let mut search = start_search(game, NARROW).expect("the game must be in progress");
     search.run(simulations);
     search.best_lines(1, 1)[0].actions[0]
 }
@@ -53,8 +60,7 @@ fn stops_an_immediate_loss_with_a_wall() {
 
 #[test]
 fn knows_a_decided_race() {
-    let mut search =
-        Search::new(small_game([15, 14], [0, 0]), RaceEvaluator, NARROW).expect("the game must be in progress");
+    let mut search = start_search(&small_game([15, 14], [0, 0]), NARROW).expect("the game must be in progress");
     search.run(200);
     assert!(search.best_lines(1, 1)[0].chance_to_win > 0.95);
 }
@@ -62,7 +68,7 @@ fn knows_a_decided_race() {
 #[test]
 fn lines_are_ranked_and_playable() {
     let game = small_game([2, 22], [5, 5]);
-    let mut search = Search::new(game.clone(), RaceEvaluator, WIDE).expect("the game must be in progress");
+    let mut search = start_search(&game, WIDE).expect("the game must be in progress");
     search.run(500);
     let lines = search.best_lines(4, 6);
     assert_eq!(lines.len(), 4);
@@ -101,12 +107,12 @@ fn more_thinking_plays_better() {
 #[test]
 fn refuses_games_it_cannot_search() {
     let four_players = Game::new(Arc::new(unlimited_variant(5, 5, 3, 2, 4)));
-    assert_eq!(Search::new(four_players, RaceEvaluator, NARROW).err(), Some(SearchError::PlayerCount));
+    assert_eq!(start_search(&four_players, NARROW).err(), Some(SearchError::PlayerCount));
 
     let game = small_game([2, 22], [5, 5]);
-    assert_eq!(Search::new(game, RaceEvaluator, 1.5).err(), Some(SearchError::Breadth));
+    assert_eq!(start_search(&game, 1.5).err(), Some(SearchError::Breadth));
 
     let mut finished = small_game([15, 9], [5, 5]);
     finished.play(Action::Pawn(20)).expect("the winning move is legal");
-    assert_eq!(Search::new(finished, RaceEvaluator, NARROW).err(), Some(SearchError::GameOver));
+    assert_eq!(start_search(&finished, NARROW).err(), Some(SearchError::GameOver));
 }
