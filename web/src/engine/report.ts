@@ -9,6 +9,8 @@ import {
   type Decoder,
 } from "@/shared/decoding";
 
+const CHANCE_LOSS_THAT_HALVES_STRENGTH = 0.1;
+
 export interface EngineLine {
   readonly moves: readonly string[];
   readonly chanceToWin: number;
@@ -39,7 +41,8 @@ export function deeperReport(known: EngineReport | undefined, fresh: EngineRepor
   return known !== undefined && known.simulations > fresh.simulations ? known : fresh;
 }
 
-export function relativeAttention(line: EngineLine, lines: readonly EngineLine[]): number {
-  const highest = Math.max(...lines.map((other) => other.shareOfAttention));
-  return highest > 0 ? line.shareOfAttention / highest : 0;
+export function relativeStrength(line: EngineLine, lines: readonly EngineLine[]): number {
+  const bestChance = lines[0]?.chanceToWin ?? line.chanceToWin;
+  const lostChance = Math.max(bestChance - line.chanceToWin, 0);
+  return 0.5 ** (lostChance / CHANCE_LOSS_THAT_HALVES_STRENGTH);
 }

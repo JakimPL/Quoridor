@@ -3,7 +3,7 @@ import type { ReactElement } from "react";
 import { MoveBadge } from "@/board/layers/MoveBadge";
 import { MoveShape } from "@/board/layers/MoveShape";
 import { glow, useBoardScene } from "@/board/scene";
-import { relativeAttention, type EngineLine } from "@/engine/report";
+import { relativeStrength, type EngineLine } from "@/engine/report";
 import type { Player } from "@/game/player";
 import { playerColor } from "@/icons/PlayerShape";
 
@@ -71,11 +71,11 @@ function listCandidates(lines: readonly EngineLine[], focusedRank: number | null
   return lines.flatMap((line, rank) => {
     const [notation] = line.moves;
     if (notation === undefined) return [];
-    return [{ rank, notation, look: chooseLook(relativeAttention(line, lines), rank, focusedRank) }];
+    return [{ rank, notation, look: chooseLook(relativeStrength(line, lines), rank, focusedRank) }];
   });
 }
 
-function chooseLook(attention: number, rank: number, focusedRank: number | null): CandidateLook {
+function chooseLook(strength: number, rank: number, focusedRank: number | null): CandidateLook {
   if (focusedRank !== null) return focusedRank === rank ? FOCUSED_LOOK : UNFOCUSED_LOOK;
-  return { fill: 0.12 + 0.82 * attention, edge: Math.max(0.55, attention), glow: 11 * attention, badge: 1 };
+  return { fill: 0.12 + 0.82 * strength, edge: Math.max(0.55, strength), glow: 11 * strength, badge: 1 };
 }

@@ -5,6 +5,7 @@ import { STANDARD_CONFIGURATION, type GameConfiguration } from "@/game/configura
 import { readMove, type Move } from "@/game/notation";
 import { messages } from "@/messages";
 
+const FULL_ANALYSIS_TIMEOUT = 20_000;
 const BESIDE_CROSSING = GROOVE * 0.8;
 
 export class Table {
@@ -74,6 +75,11 @@ export class Table {
     const field = this.page.getByRole("textbox", { name: messages.typeMove });
     await field.fill(text);
     await field.press("Enter");
+  }
+
+  async waitForFullAnalysis(): Promise<void> {
+    const finalMark = this.page.locator('.engine-status [data-is-final="true"]');
+    await expect(finalMark).toBeVisible({ timeout: FULL_ANALYSIS_TIMEOUT });
   }
 
   async waitForTurn(): Promise<void> {

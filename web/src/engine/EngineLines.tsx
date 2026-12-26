@@ -2,7 +2,7 @@ import "@/engine/engineLines.css";
 
 import type { ReactElement } from "react";
 
-import { relativeAttention, type EngineLine } from "@/engine/report";
+import { relativeStrength, type EngineLine } from "@/engine/report";
 import type { EngineView, LineFocus } from "@/engine/useEngineView";
 import { opponentOf, type Player } from "@/game/player";
 import { readMove } from "@/game/notation";
@@ -42,7 +42,7 @@ export function EngineLines({ engine, onFollow }: EngineLinesProps): ReactElemen
           line={line}
           rank={rank}
           player={steady.player}
-          attention={relativeAttention(line, steady.report.lines)}
+          strength={relativeStrength(line, steady.report.lines)}
           isFocused={focus?.rank === rank}
           onFocus={setFocus}
           onFollow={(step) => {
@@ -58,16 +58,16 @@ interface LineProps extends LineEvents {
   readonly line: EngineLine;
   readonly rank: number;
   readonly player: Player;
-  readonly attention: number;
+  readonly strength: number;
   readonly isFocused: boolean;
 }
 
 function Line(props: LineProps): ReactElement | null {
-  const { line, rank, player, attention, isFocused, onFocus, onFollow } = props;
+  const { line, rank, player, strength, isFocused, onFocus, onFollow } = props;
   const [move, ...continuation] = line.moves;
   if (move === undefined) return null;
   const percent = toPercent(line.chanceToWin);
-  const style: CustomStyle = { "--attention": attention.toFixed(3) };
+  const style: CustomStyle = { "--strength": strength.toFixed(3) };
   const focusMove = (): void => {
     onFocus({ rank, step: 0 });
   };
@@ -90,7 +90,7 @@ function Line(props: LineProps): ReactElement | null {
         }}
       >
         <span className="engine-rank">{rank + 1}</span>
-        <i className="engine-attention" />
+        <i className="engine-strength" />
         <span className="engine-notation">
           {readMove(move).kind === "pawn" && <PlayerMark player={player} size={12} />}
           <MoveText notation={move} />

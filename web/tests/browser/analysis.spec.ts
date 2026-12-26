@@ -10,13 +10,13 @@ test("the engine ranks five lines and marks them on the board", async ({ page })
   await expect(table.engineLines).toHaveCount(5);
   await expect(table.layer("candidates").locator("text")).toHaveText(["5", "4", "3", "2", "1"]);
   await expect(page.getByRole("img", { name: /^Chance to win: Blue \d+ percent/ })).toBeVisible();
-  await expect(page.locator('.engine-status [data-is-final="true"]')).toBeVisible();
+  await table.waitForFullAnalysis();
 });
 
 test("a continuation is previewed and stepped into", async ({ page }) => {
   await openGame(page, { moves: ["e2", "e8"] });
   const table = new Table(page);
-  await expect(page.locator('.engine-status [data-is-final="true"]')).toBeVisible();
+  await table.waitForFullAnalysis();
   const step = table.engineLines.first().locator(".engine-step").nth(1);
   await step.hover();
   await expect(table.layer("continuation")).toBeVisible();

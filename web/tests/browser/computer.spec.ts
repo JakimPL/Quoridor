@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { messages } from "@/messages";
-import { AGAINST_COMPUTER, MIDDLE_GAME, openGame } from "./savedGame";
+import { AGAINST_COMPUTER, ONLY_A_WALL_AVOIDS_LOSING, openGame } from "./savedGame";
 import { Table } from "./table";
 
 test("a new game against the computer is set up and answered", async ({ page }) => {
@@ -48,7 +48,7 @@ test("a move out of turn asks for patience", async ({ page }) => {
 });
 
 test("a hint for a wall is revealed step by step", async ({ page }) => {
-  await openGame(page, { mode: AGAINST_COMPUTER, moves: MIDDLE_GAME });
+  await openGame(page, { mode: AGAINST_COMPUTER, moves: ONLY_A_WALL_AVOIDS_LOSING });
   const table = new Table(page);
   await table.waitForTurn();
   const hint = table.button(messages.hint);

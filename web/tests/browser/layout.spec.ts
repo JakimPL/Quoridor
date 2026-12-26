@@ -7,6 +7,7 @@ import {
   AGAINST_COMPUTER,
   ANALYSIS,
   MIDDLE_GAME,
+  ONLY_A_WALL_AVOIDS_LOSING,
   openGame,
   openSession,
   savedSession,
@@ -68,7 +69,7 @@ function hinted(presses: number): PageState {
   return {
     name: `hint, step ${presses}`,
     reach: async (page, table) => {
-      await openGame(page, { mode: AGAINST_COMPUTER, moves: MIDDLE_GAME });
+      await openGame(page, { mode: AGAINST_COMPUTER, moves: ONLY_A_WALL_AVOIDS_LOSING });
       for (let press = 1; press <= presses; press += 1) {
         await table.button(messages.hint).click();
         await expect(page.locator('.hint-pips i[data-is-lit="true"]')).toHaveCount(press);

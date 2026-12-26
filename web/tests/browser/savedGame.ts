@@ -11,6 +11,8 @@ export const SHARED_SCREEN: PlayMode = { kind: "shared-screen" };
 export const AGAINST_COMPUTER: PlayMode = { kind: "computer", humanSide: 0, strength: "easy" };
 export const MIDDLE_GAME = "e2 e8 e3 e7 e4 e6 e5h e4h d4 d6 c5h c4h c4 c6 c6v b3v b6h c3v c3 b6 a5h a6".split(" ");
 
+export const ONLY_A_WALL_AVOIDS_LOSING = "d1 e8 c1 e7 b1 e6 a1 e5 a2 e4 a3 e3 a4 e2".split(" ");
+
 export interface SavedGame {
   readonly mode: PlayMode;
   readonly moves: readonly string[];

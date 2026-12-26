@@ -62,13 +62,13 @@
   text-align: right;
 }
 
-.engine-attention {
+.engine-strength {
   width: 4px;
   height: 22px;
   border-radius: 2px;
   background: var(--player);
-  box-shadow: 0 0 calc(12px * var(--attention)) var(--player);
-  opacity: calc(0.16 + 0.84 * var(--attention));
+  box-shadow: 0 0 calc(12px * var(--strength)) var(--player);
+  opacity: calc(0.16 + 0.84 * var(--strength));
 }
 
 .engine-notation {
@@ -131,7 +131,7 @@
   height: 100%;
 }
 
-.page[data-arrangement="stacked"] .engine-attention {
+.page[data-arrangement="stacked"] .engine-strength {
   height: 16px;
 }
 
