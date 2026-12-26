@@ -5,6 +5,7 @@ use pyo3::prelude::*;
 
 use crate::board::Orientation;
 use crate::geometry::Geometry;
+use crate::neural::{Frame, Frames};
 use crate::rules::Rules;
 
 #[pyclass(frozen, module = "quoridor._engine")]
@@ -33,6 +34,11 @@ impl Variant {
     #[getter]
     fn action_count(&self) -> usize {
         self.geometry.action_count()
+    }
+
+    fn mirrored_actions(&self) -> Vec<usize> {
+        let mirror = Frame { flips_rows: false, flips_columns: true };
+        Frames::new(&self.geometry).action_indices(mirror).to_vec()
     }
 
     fn wall_slots(&self) -> Vec<(bool, u8)> {

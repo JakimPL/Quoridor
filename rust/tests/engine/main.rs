@@ -3,6 +3,7 @@ mod plain_board;
 mod random_play;
 mod route_rule;
 mod search_play;
+mod self_play;
 mod small_boards;
 mod solver;
 mod variants;

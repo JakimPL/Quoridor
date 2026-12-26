@@ -1,8 +1,8 @@
 set default-list := true
 
 [group("setup")]
-install: install-page
-    uv sync
+install torch="cpu": install-page
+    uv sync --extra {{ torch }}
     uv run pre-commit install --hook-type pre-commit --hook-type pre-push
 
 [group("setup")]

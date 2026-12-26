@@ -7,6 +7,7 @@ pub mod neural;
 pub mod position;
 pub mod rules;
 pub mod search;
+pub mod self_play;
 
 #[cfg(feature = "python")]
 mod python;

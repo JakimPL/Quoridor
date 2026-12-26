@@ -5,7 +5,7 @@ use super::game::Game;
 use crate::geometry::Geometry;
 use crate::search::{Line, RaceEvaluator, RaceWeights, Search as EngineSearch, SearchSettings};
 
-type LineParts = (Vec<usize>, f32, f32);
+pub type LineParts = (Vec<usize>, f32, f32);
 
 #[pyclass(module = "quoridor._engine")]
 pub struct Search {
@@ -39,7 +39,7 @@ impl Search {
     }
 }
 
-fn line_parts(geometry: &Geometry, line: Line) -> LineParts {
+pub fn line_parts(geometry: &Geometry, line: Line) -> LineParts {
     let actions = line.actions.into_iter().map(|action| geometry.action_index(action)).collect();
     (actions, line.chance_to_win, line.visit_share)
 }

@@ -1,5 +1,7 @@
 mod evaluator;
 mod line;
+mod pausable;
+mod pool;
 mod race;
 mod settings;
 mod tree;
@@ -8,6 +10,8 @@ mod walk;
 
 pub use evaluator::{Evaluation, Evaluator};
 pub use line::Line;
+pub use pausable::PausableSearch;
+pub use pool::SearchPool;
 pub use race::{RaceEvaluator, RaceWeights};
 pub use settings::SearchSettings;
 pub use tree::{Edge, Tree};

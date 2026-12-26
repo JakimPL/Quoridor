@@ -1,6 +1,16 @@
 # pylint: disable=too-many-arguments
-from typing import final
+from typing import Final, final
 
+import numpy as np
+from numpy.typing import NDArray
+
+PACKED_LENGTH: Final[int]
+PLANE_COUNT: Final[int]
+
+def limit_threads(count: int) -> None: ...
+def encode_positions(
+    variant: Variant, packed: NDArray[np.uint8], is_mirrored: NDArray[np.bool_]
+) -> NDArray[np.float32]: ...
 @final
 class Variant:
     def __new__(
@@ -16,6 +26,7 @@ class Variant:
     ) -> Variant: ...
     @property
     def action_count(self) -> int: ...
+    def mirrored_actions(self) -> list[int]: ...
     def wall_slots(self) -> list[tuple[bool, int]]: ...
 
 @final
@@ -76,3 +87,44 @@ class Search:
     def simulations(self) -> int: ...
     def run(self, simulations: int) -> None: ...
     def best_lines(self, count: int, longest: int) -> list[tuple[list[int], float, float]]: ...
+
+@final
+class SearchPool:
+    def __new__(cls, variant: Variant, games: list[Game], *, breadth: float) -> SearchPool: ...
+    def is_finished(self, simulations: int) -> bool: ...
+    def gather(self, simulations: int, most_waiting_each: int) -> NDArray[np.float32]: ...
+    def provide(self, logits: NDArray[np.float32], values: NDArray[np.float32]) -> None: ...
+    def best_lines(self, search: int, count: int, longest: int) -> list[tuple[list[int], float, float]]: ...
+
+@final
+class SelfPlayRecord:
+    positions: NDArray[np.uint8]
+    visit_shares: NDArray[np.float32]
+    results: NDArray[np.float32]
+    search_values: NDArray[np.float32]
+    games: int
+    moves: int
+    wins: tuple[int, int]
+
+@final
+class SelfPlay:
+    def __new__(
+        cls,
+        variant: Variant,
+        *,
+        parallel_games: int,
+        waiting_per_game: int,
+        full_simulations: int,
+        quick_simulations: int,
+        full_search_share: float,
+        varied_moves: int,
+        noise_share: float,
+        noise_concentration: float,
+        seed: int,
+    ) -> SelfPlay: ...
+    @property
+    def finished_count(self) -> int: ...
+    def gather(self) -> NDArray[np.float32]: ...
+    def provide(self, logits: NDArray[np.float32], values: NDArray[np.float32]) -> None: ...
+    def play_without_network(self, games: int) -> None: ...
+    def take_record(self) -> SelfPlayRecord: ...

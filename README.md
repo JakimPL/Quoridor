@@ -42,6 +42,10 @@ person on the same screen, or move both sides freely while the engine shows the 
 
 The game is saved in the browser and is still there after a reload.
 
+## Training
+
+The computer opponent can learn the game by playing against itself. See [docs/training.md](docs/training.md).
+
 ## Development
 
 Set up the development tools and the Git hooks:

@@ -61,6 +61,20 @@ impl Tree {
         self.nodes[node as usize].edges.clone()
     }
 
+    pub fn root_visits(&self) -> Vec<(Action, u32)> {
+        self.root_edges().filter(|edge| edge.visits > 0).map(|edge| (edge.action, edge.visits)).collect()
+    }
+
+    pub fn root_value(&self) -> f32 {
+        let visits: u32 = self.root_edges().map(|edge| edge.visits).sum();
+        let total: f32 = self.root_edges().map(|edge| edge.total_value).sum();
+        if visits > 0 { total / visits as f32 } else { 0.0 }
+    }
+
+    fn root_edges(&self) -> impl Iterator<Item = &Edge> {
+        self.root().into_iter().flat_map(|root| self.edge_ids(root)).map(|edge| &self.edges[edge])
+    }
+
     pub fn add_node(&mut self, parent: Option<EdgeId>, evaluation: &Evaluation) {
         let node = self.nodes.len() as NodeId;
         let first_edge = self.edges.len();
