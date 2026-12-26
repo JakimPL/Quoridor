@@ -10,11 +10,10 @@ This document is for whoever continues the project, person or agent. It records 
 |---|---|
 | Rules engine (Rust), any board size, wall length, 2 or 4 players | Done and verified against four independent sources |
 | Search with a hand-written judgment | Done, tuned |
-| Local server and web page: play, hints, live analysis, custom boards | Done |
+| Local server and web page: play, hints, live analysis, custom boards, its own palette and typeface | Done |
 | Training system: self-play, learning, matches, resumable runs | Done, proven on the processor with a tiny board |
 | Training on a graphics card | **Never run yet** |
 | Using a trained model in the page | Missing |
-| New colors and typeface for the page | In progress on the branch `look` |
 | Review of whole games, saved games | Missing |
 
 ## First steps for a newcomer
@@ -54,6 +53,9 @@ These come from the owner and apply to everyone who works here.
 - Show, don't tell. Remove text that repeats what the picture says.
 - Changing content never moves or resizes another part of the page. `web/tests/browser/layout.spec.ts` guards this.
 - Messages are plain American English for ordinary players and live in `web/src/messages.ts`.
+- The palette is called Flame Test: sodium yellow against potassium violet, white-hot walls, and red only for a refused wall. The players stay distinguishable in all common kinds of color blindness, and by shape. Color tokens are named by role (`--player-first`, `--player-second`), so a new palette needs no renaming.
+- The typeface is B612, made for aircraft displays, under the SIL Open Font License. It ships with the page.
+- Suggested moves stay fainter than placed walls and pawns. The rule is in `web/src/board/candidateLook.ts`.
 
 ## How it fits together
 
