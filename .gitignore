@@ -18,6 +18,7 @@ htmlcov/
 .venv/
 /rust/target/
 *.so
+/runs/
 /build/
 /dist/
 *.egg-info

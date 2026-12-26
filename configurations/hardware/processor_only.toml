@@ -1,0 +1,6 @@
+device = "cpu"
+uses_half_precision = false
+threads = 4
+parallel_games = 64
+waiting_per_game = 4
+largest_data_gigabytes = 1.0

@@ -1,0 +1,6 @@
+device = "cuda"
+uses_half_precision = true
+threads = 12
+parallel_games = 512
+waiting_per_game = 4
+largest_data_gigabytes = 30.0

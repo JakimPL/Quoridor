@@ -58,15 +58,21 @@ class Game:
         Raises:
             ValueError: If the position breaks a rule, such as a wall that closes the last route.
         """
-        game = cls(configuration)
-        game._engine = _engine.Game.from_setup(
+        codec = ActionCodec(configuration)
+        engine = _engine.Game.from_setup(
             configuration.create_variant(),
-            horizontal_walls=game._square_indices(position.horizontal_walls),
-            vertical_walls=game._square_indices(position.vertical_walls),
-            pawns=game._square_indices(position.pawns),
+            horizontal_walls=[codec.square_index(square) for square in position.horizontal_walls],
+            vertical_walls=[codec.square_index(square) for square in position.vertical_walls],
+            pawns=[codec.square_index(square) for square in position.pawns],
             walls_left=list(position.walls_left),
             side_to_move=position.side_to_move,
         )
+        return cls._around(configuration, engine)
+
+    @classmethod
+    def _around(cls, configuration: GameConfiguration, engine: _engine.Game) -> Self:
+        game = cls(configuration)
+        game._engine = engine
         return game
 
     @property
@@ -133,12 +139,16 @@ class Game:
         """Count the steps on the player's shortest route."""
         return len(self.route_to_goal(player)) - 1
 
+    def copy(self) -> Self:
+        """Return an independent game with the same past and present."""
+        return self._around(self._configuration, self.copy_engine())
+
+    def copy_engine(self) -> _engine.Game:
+        return self._engine.copy()
+
     def start_engine_search(self, breadth: float) -> _engine.Search:
         """Start a search from the current position. Later moves leave the search unchanged."""
         return _engine.Search(self._engine, breadth=breadth)
-
-    def _square_indices(self, squares: Iterable[Square]) -> list[int]:
-        return [self._codec.square_index(square) for square in squares]
 
     def _squares(self, indices: Iterable[int]) -> tuple[Square, ...]:
         return tuple(self._codec.square_at(index) for index in indices)
