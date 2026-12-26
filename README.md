@@ -48,6 +48,8 @@ The computer opponent can learn the game by playing against itself. See [docs/tr
 
 ## Development
 
+The state of the project, the reasons behind it, and the plan are in [docs/handover.md](docs/handover.md).
+
 Set up the development tools and the Git hooks:
 
 ```bash
